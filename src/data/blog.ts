@@ -121,5 +121,5 @@ Ce projet montre ma capacité à créer des applications logicielles complètes 
     `,
 		date: "2024-04-20",
 		readTime: "3 min",
-	}
+	},
 ];

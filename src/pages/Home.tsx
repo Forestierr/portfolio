@@ -62,12 +62,7 @@ const Home: React.FC = () => {
 					/>
 					<SkillCard
 						title={t("home.skill_lang")}
-						skills={[
-							"C / C++",
-							"Java",
-							"Python",
-							"TypeScript",
-						]}
+						skills={["C / C++", "Java", "Python", "TypeScript"]}
 					/>
 					<SkillCard
 						title={t("home.skill_tools")}
@@ -82,9 +77,7 @@ const Home: React.FC = () => {
 			</section>
 
 			<section className="text-center py-12 border-t-2 border-white/10">
-				<p className="text-gray-500 italic">
-					{t("home.quote")}
-				</p>
+				<p className="text-gray-500 italic">{t("home.quote")}</p>
 			</section>
 		</div>
 	);

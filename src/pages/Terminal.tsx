@@ -28,7 +28,8 @@ const Terminal: React.FC = () => {
 	const [history, setHistory] = useState<
 		{ input?: string; output: string[]; path?: string[] }[]
 	>([]);
-	const [fileSystem, setFileSystem] = useState<Record<string, FileSystemNode>>(VFS);
+	const [fileSystem, setFileSystem] =
+		useState<Record<string, FileSystemNode>>(VFS);
 
 	// Update fileSystem dynamically when data arrives
 	useEffect(() => {
@@ -187,7 +188,10 @@ const Terminal: React.FC = () => {
 	}, [isMoon]);
 
 	const getDir = (pathArr: string[]) => {
-		let curr: FileSystemNode | undefined = { type: "dir", children: fileSystem };
+		let curr: FileSystemNode | undefined = {
+			type: "dir",
+			children: fileSystem,
+		};
 		for (const p of pathArr) {
 			if (curr?.children) curr = curr.children[p];
 			else return null;
@@ -487,7 +491,9 @@ const Terminal: React.FC = () => {
 				if (["moon", "lune"].includes(dest)) {
 					setIsMoon(true);
 					output = ["Initiating orbit... target: MOON"];
-				} else if (["home", "/", "projects", "blog", "contact"].includes(dest)) {
+				} else if (
+					["home", "/", "projects", "blog", "contact"].includes(dest)
+				) {
 					const target = dest === "home" || dest === "/" ? "/" : `/${dest}`;
 					output = [`Navigating to ${target}...`];
 					setTimeout(() => navigate(target), 1000);
@@ -503,7 +509,7 @@ const Terminal: React.FC = () => {
 					"[    2.489128] usb 1-1: Product: KNX Controller Interface",
 					"[    2.489130] usb 1-1: Manufacturer: Robin Forestier",
 					"[    2.492000] ch341 1-1:1.0: ch341-uart converter detected",
-					"[    2.493120] usb 1-1: ch341-uart converter now attached to ttyUSB0"
+					"[    2.493120] usb 1-1: ch341-uart converter now attached to ttyUSB0",
 				];
 				break;
 			case "i2cdetect":
@@ -516,7 +522,7 @@ const Terminal: React.FC = () => {
 					"40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --",
 					"50: 50 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --",
 					"60: -- -- -- -- -- -- -- -- 68 -- -- -- -- -- -- --",
-					"70: -- -- -- -- -- -- -- --"
+					"70: -- -- -- -- -- -- -- --",
 				];
 				break;
 			case "matrix":

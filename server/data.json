@@ -1,185 +1,185 @@
 {
-  "projects": [
-    {
-      "id": "tpi-knx",
-      "title": "TPI: Contrôle de Lumière KNX",
-      "description": "Travail de fin d'apprentissage. Système de contrôle d'éclairage KNX avec automatisation par détection de présence et interface web pour la gestion des horaires.",
-      "tags": ["KNX", "Domotique", "Web", "Automatisation"],
-      "link": "#",
-      "date": "2023-06",
-      "translations": {
-        "en": {
-          "title": "Final Project: KNX Light Control",
-          "description": "Final apprenticeship project. KNX lighting control system with presence detection automation and a web interface for schedule management."
-        }
-      }
-    },
-    {
-      "id": "light-trainer",
-      "title": "Light Trainer",
-      "description": "Système de lumière d'entraînement conçu pour améliorer les réflexes et la réactivité des sportifs.",
-      "tags": ["Électronique", "Systèmes Embarqués", "Sport"],
-      "link": "#",
-      "date": "2024-02",
-      "translations": {
-        "en": {
-          "title": "Light Trainer",
-          "description": "Training light system designed to improve athletes' reflexes and reaction times."
-        }
-      }
-    },
-    {
-      "id": "podium",
-      "title": "Podium",
-      "description": "Application de notation et de suivi des scores spécialement conçue pour les compétitions d'agrès.",
-      "tags": ["Développement Logiciel", "Application", "Sport"],
-      "link": "#",
-      "date": "2024-04",
-      "translations": {
-        "en": {
-          "title": "Podium",
-          "description": "Scoring and tracking application specially designed for gymnastics competitions."
-        }
-      }
-    },
-    {
-      "id": "love-box",
-      "title": "Love Box",
-      "description": "Boîte connectée permettant d'envoyer et de recevoir des dessins et des photos pour garder le contact avec ses proches.",
-      "tags": ["IoT", "Hardware", "Systèmes Embarqués"],
-      "link": "#",
-      "date": "2023-11",
-      "translations": {
-        "en": {
-          "title": "Love Box",
-          "description": "Connected box allowing users to send and receive drawings and photos to keep in touch with loved ones."
-        }
-      }
-    },
-    {
-      "id": "bibliotheque",
-      "title": "Bibliothèque",
-      "description": "Application de gestion de bibliothèque simplifiée, pensée pour aider les professeurs d'école à gérer leurs livres.",
-      "tags": ["Web", "Application", "Éducation"],
-      "link": "#",
-      "date": "2023-09",
-      "translations": {
-        "en": {
-          "title": "Library App",
-          "description": "Simplified library management application, designed to help school teachers manage their books."
-        }
-      }
-    },
-    {
-      "id": "genius-square-solver",
-      "title": "Genius-Square Solver",
-      "description": "Algorithme de résolution pour le jeu de réflexion Genius-Square, capable de trouver toutes les combinaisons possibles.",
-      "tags": ["Algorithmique", "C/C++", "Logique"],
-      "link": "#",
-      "date": "2024-01",
-      "translations": {
-        "en": {
-          "title": "Genius-Square Solver",
-          "description": "Solving algorithm for the Genius-Square puzzle game, capable of finding all possible combinations."
-        }
-      }
-    },
-    {
-      "id": "portfolio",
-      "title": "Portfolio V2",
-      "description": "Mon site web personnel au style terminal. Développé pour mettre en valeur mes compétences en informatique et en systèmes embarqués.",
-      "tags": ["React", "TypeScript", "Web"],
-      "link": "#",
-      "date": "2024-05",
-      "translations": {
-        "en": {
-          "title": "Portfolio V2",
-          "description": "My personal terminal-style website. Developed to showcase my IT and embedded systems skills."
-        }
-      }
-    }
-  ],
-  "blogPosts": [
-    {
-      "id": "tpi-knx",
-      "slug": "tpi-controle-lumiere-knx",
-      "title": "Mon TPI : Contrôle de lumière KNX et Automatisation",
-      "summary": "Retour sur mon travail de fin d'apprentissage (TPI) alliant domotique KNX, détection de présence et interface web.",
-      "content": "# Mon TPI : Contrôle de lumière KNX et Automatisation\n\nMon Travail Pratique Individuel (TPI) de fin d'apprentissage a été un projet complet et passionnant, regroupant tout ce que j'avais appris en électronique et en informatique.\n\n## Le concept\nLe but était de concevoir un système de contrôle d'éclairage intelligent. L'idée principale était de combiner la robustesse du standard **KNX** (très utilisé dans la domotique et l'industrie) avec des fonctionnalités d'automatisation modernes.\n\n## Les fonctionnalités clés\n1. **Interface Web (Horaire)** : Une interface web permettant de programmer des horaires d'allumage et d'extinction.\n2. **Contrôleur KNX** : Le cœur du système qui gère la communication matérielle.\n3. **Détection de personne** : L'automatisation des lumières via des capteurs de présence pour optimiser la consommation énergétique.\n\n## Défis techniques\nL'un des plus grands défis a été de faire communiquer l'interface web haut niveau avec le bus de terrain KNX en temps réel, tout en gérant la logique des capteurs de détection. Cela m'a permis de travailler sur toute la chaîne, du matériel (hardware) jusqu'au logiciel (software).\n\n*Des photos et schémas du projet arriveront prochainement...*",
-      "date": "2023-06-15",
-      "readTime": "5 min",
-      "translations": {
-        "en": {
-          "title": "Final Project: KNX Light Control & Automation",
-          "summary": "A look back at my final apprenticeship project combining KNX home automation, presence detection, and a web interface.",
-          "content": "# Final Project: KNX Light Control & Automation\n\nMy final apprenticeship project was a complete and exciting endeavor, bringing together everything I had learned in electronics and computer science.\n\n## The Concept\nThe goal was to design a smart lighting control system. The main idea was to combine the robustness of the **KNX** standard (widely used in home automation and industry) with modern automation features.\n\n## Key Features\n1. **Web Interface (Scheduling)**: A web interface allowing users to schedule turn-on and turn-off times.\n2. **KNX Controller**: The core of the system managing hardware communication.\n3. **Presence Detection**: Automating lights via presence sensors to optimize energy consumption.\n\n## Technical Challenges\nOne of the biggest challenges was making the high-level web interface communicate with the KNX fieldbus in real-time, while managing the logic of the detection sensors. This allowed me to work on the entire chain, from hardware to software.\n\n*Photos and schematics of the project will arrive soon...*"
-        }
-      }
-    },
-    {
-      "id": "love-box",
-      "slug": "creation-de-la-love-box",
-      "title": "Création de la Love Box (IoT)",
-      "summary": "Comment j'ai conçu une boîte connectée pour transmettre des photos et des dessins à distance.",
-      "content": "# Création de la Love Box\n\nDans un monde où les messages instantanés sont devenus banals, j'ai voulu créer un objet tangible et émotionnel : la **Love Box**.\n\n## Qu'est-ce que c'est ?\nIl s'agit d'une petite boîte connectée (IoT) qui permet de recevoir des images, des dessins ou des petits messages. Quand un nouveau message arrive, un indicateur visuel (ou mécanique) prévient la personne. En ouvrant la boîte, elle découvre le dessin sur un écran.\n\n## Conception Embarquée\nCe projet mêle plusieurs compétences :\n- **Microcontrôleur** : Pour gérer la connexion Wi-Fi et l'écran.\n- **Électronique** : Conception du circuit d'alimentation et gestion de l'écran.\n- **Backend / API** : Un système pour envoyer les images depuis un smartphone vers la boîte.\n\nC'est un excellent exemple de la façon dont les systèmes embarqués peuvent être utilisés pour créer des objets poétiques et connectés.",
-      "date": "2023-11-10",
-      "readTime": "4 min",
-      "translations": {
-        "en": {
-          "title": "Creating the Love Box (IoT)",
-          "summary": "How I designed a connected box to transmit photos and drawings remotely.",
-          "content": "# Creating the Love Box\n\nIn a world where instant messages have become mundane, I wanted to create a tangible and emotional object: the **Love Box**.\n\n## What is it?\nIt's a small connected box (IoT) that allows receiving images, drawings, or short messages. When a new message arrives, a visual (or mechanical) indicator alerts the person. Upon opening the box, they discover the drawing on a screen.\n\n## Embedded Design\nThis project combines several skills:\n- **Microcontroller**: To manage the Wi-Fi connection and the screen.\n- **Electronics**: Power circuit design and screen management.\n- **Backend / API**: A system to send images from a smartphone to the box.\n\nIt's an excellent example of how embedded systems can be used to create poetic and connected objects."
-        }
-      }
-    },
-    {
-      "id": "light-trainer",
-      "slug": "light-trainer-sport",
-      "title": "Light Trainer : L'électronique au service du sport",
-      "summary": "Développement d'un système de lumières réactives pour améliorer les réflexes des sportifs.",
-      "content": "# Light Trainer\n\nLe **Light Trainer** est un projet pensé pour les sportifs, visant à améliorer leur temps de réaction et leur agilité.\n\n## Le principe\nLe système est composé de plusieurs \"plots\" lumineux disposés autour du sportif. Lorsqu'une lumière s'allume, l'athlète doit l'éteindre le plus rapidement possible en passant sa main ou son pied à proximité (grâce à un capteur).\n\n## Aspect Technique\n- **Communication sans fil** : Les différents plots doivent communiquer entre eux ou avec un maître avec une latence minimale.\n- **Capteurs de proximité** : Pour détecter l'action de l'athlète sans contact physique violent.\n\nVoici un exemple simplifié du code d'interruption pour détecter la main du sportif sur un plot :\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nCe projet m'a permis d'approfondir la conception de systèmes embarqués distribués et temps réel.",
-      "date": "2024-02-05",
-      "readTime": "6 min",
-      "translations": {
-        "en": {
-          "title": "Light Trainer: Electronics for Sports",
-          "summary": "Development of a reactive light system to improve athletes' reflexes.",
-          "content": "# Light Trainer\n\nThe **Light Trainer** is a project designed for athletes, aiming to improve their reaction time and agility.\n\n## The Concept\nThe system consists of several luminous \"pods\" arranged around the athlete. When a light turns on, the athlete must turn it off as quickly as possible by passing their hand or foot nearby (thanks to a sensor).\n\n## Technical Aspect\n- **Wireless Communication**: The different pods must communicate with each other or with a master with minimal latency.\n- **Proximity Sensors**: To detect the athlete's action without violent physical contact.\n\nHere is a simplified example of the interrupt code to detect the athlete's hand on a pod:\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nThis project allowed me to deepen my knowledge of distributed and real-time embedded systems design."
-        }
-      }
-    },
-    {
-      "id": "podium",
-      "slug": "podium-app-agres",
-      "title": "Podium : Application de notation pour les agrès",
-      "summary": "Une application logicielle pour gérer les scores lors des compétitions de gymnastique aux agrès.",
-      "content": "# Podium\n\nLes compétitions de gymnastique aux agrès nécessitent une gestion rigoureuse des notes, souvent complexe à gérer avec de simples feuilles de papier. C'est pourquoi j'ai développé **Podium**.\n\n## Fonctionnalités\n- Saisie rapide des notes par les juges.\n- Calcul automatique des classements.\n- Affichage en temps réel pour le public.\n\nCe projet montre ma capacité à créer des applications logicielles complètes répondant à un besoin métier spécifique, en dehors de la programmation bas niveau.",
-      "date": "2024-04-20",
-      "readTime": "3 min",
-      "translations": {
-        "en": {
-          "title": "Podium: Scoring App for Gymnastics",
-          "summary": "A software application to manage scores during gymnastics competitions.",
-          "content": "# Podium\n\nGymnastics competitions require rigorous score management, often complex to handle with simple sheets of paper. That's why I developed **Podium**.\n\n## Features\n- Quick score entry by judges.\n- Automatic ranking calculation.\n- Real-time display for the audience.\n\nThis project demonstrates my ability to create complete software applications meeting a specific business need, outside of low-level programming."
-        }
-      }
-    },
-    {
-      "id": "1782215445950",
-      "title": "Test code",
-      "slug": "test-code",
-      "summary": "test de la syntaxe de code",
-      "content": "# Test\n\nceci est du code python :\n\n```python\ntest = 2\ntest + 2\nprint(test)\n\nif test == 4 :\n    print(\"HOURA\")\n```",
-      "date": "2026-06-23",
-      "readTime": "1 min",
-      "isDraft": false,
-      "translations": {
-        "en": {
-          "title": "Test code",
-          "summary": "testing the code syntax",
-          "content": "# Test\n\nthis is python code:\n\n```python\ntest = 2\ntest + 2\nprint(test)\n\nif test == 4 :\n    print(\"HOURA\")\n```"
-        }
-      }
-    }
-  ]
+	"projects": [
+		{
+			"id": "tpi-knx",
+			"title": "TPI: Contrôle de Lumière KNX",
+			"description": "Travail de fin d'apprentissage. Système de contrôle d'éclairage KNX avec automatisation par détection de présence et interface web pour la gestion des horaires.",
+			"tags": ["KNX", "Domotique", "Web", "Automatisation"],
+			"link": "#",
+			"date": "2023-06",
+			"translations": {
+				"en": {
+					"title": "Final Project: KNX Light Control",
+					"description": "Final apprenticeship project. KNX lighting control system with presence detection automation and a web interface for schedule management."
+				}
+			}
+		},
+		{
+			"id": "light-trainer",
+			"title": "Light Trainer",
+			"description": "Système de lumière d'entraînement conçu pour améliorer les réflexes et la réactivité des sportifs.",
+			"tags": ["Électronique", "Systèmes Embarqués", "Sport"],
+			"link": "#",
+			"date": "2024-02",
+			"translations": {
+				"en": {
+					"title": "Light Trainer",
+					"description": "Training light system designed to improve athletes' reflexes and reaction times."
+				}
+			}
+		},
+		{
+			"id": "podium",
+			"title": "Podium",
+			"description": "Application de notation et de suivi des scores spécialement conçue pour les compétitions d'agrès.",
+			"tags": ["Développement Logiciel", "Application", "Sport"],
+			"link": "#",
+			"date": "2024-04",
+			"translations": {
+				"en": {
+					"title": "Podium",
+					"description": "Scoring and tracking application specially designed for gymnastics competitions."
+				}
+			}
+		},
+		{
+			"id": "love-box",
+			"title": "Love Box",
+			"description": "Boîte connectée permettant d'envoyer et de recevoir des dessins et des photos pour garder le contact avec ses proches.",
+			"tags": ["IoT", "Hardware", "Systèmes Embarqués"],
+			"link": "#",
+			"date": "2023-11",
+			"translations": {
+				"en": {
+					"title": "Love Box",
+					"description": "Connected box allowing users to send and receive drawings and photos to keep in touch with loved ones."
+				}
+			}
+		},
+		{
+			"id": "bibliotheque",
+			"title": "Bibliothèque",
+			"description": "Application de gestion de bibliothèque simplifiée, pensée pour aider les professeurs d'école à gérer leurs livres.",
+			"tags": ["Web", "Application", "Éducation"],
+			"link": "#",
+			"date": "2023-09",
+			"translations": {
+				"en": {
+					"title": "Library App",
+					"description": "Simplified library management application, designed to help school teachers manage their books."
+				}
+			}
+		},
+		{
+			"id": "genius-square-solver",
+			"title": "Genius-Square Solver",
+			"description": "Algorithme de résolution pour le jeu de réflexion Genius-Square, capable de trouver toutes les combinaisons possibles.",
+			"tags": ["Algorithmique", "C/C++", "Logique"],
+			"link": "#",
+			"date": "2024-01",
+			"translations": {
+				"en": {
+					"title": "Genius-Square Solver",
+					"description": "Solving algorithm for the Genius-Square puzzle game, capable of finding all possible combinations."
+				}
+			}
+		},
+		{
+			"id": "portfolio",
+			"title": "Portfolio V2",
+			"description": "Mon site web personnel au style terminal. Développé pour mettre en valeur mes compétences en informatique et en systèmes embarqués.",
+			"tags": ["React", "TypeScript", "Web"],
+			"link": "#",
+			"date": "2024-05",
+			"translations": {
+				"en": {
+					"title": "Portfolio V2",
+					"description": "My personal terminal-style website. Developed to showcase my IT and embedded systems skills."
+				}
+			}
+		}
+	],
+	"blogPosts": [
+		{
+			"id": "tpi-knx",
+			"slug": "tpi-controle-lumiere-knx",
+			"title": "Mon TPI : Contrôle de lumière KNX et Automatisation",
+			"summary": "Retour sur mon travail de fin d'apprentissage (TPI) alliant domotique KNX, détection de présence et interface web.",
+			"content": "# Mon TPI : Contrôle de lumière KNX et Automatisation\n\nMon Travail Pratique Individuel (TPI) de fin d'apprentissage a été un projet complet et passionnant, regroupant tout ce que j'avais appris en électronique et en informatique.\n\n## Le concept\nLe but était de concevoir un système de contrôle d'éclairage intelligent. L'idée principale était de combiner la robustesse du standard **KNX** (très utilisé dans la domotique et l'industrie) avec des fonctionnalités d'automatisation modernes.\n\n## Les fonctionnalités clés\n1. **Interface Web (Horaire)** : Une interface web permettant de programmer des horaires d'allumage et d'extinction.\n2. **Contrôleur KNX** : Le cœur du système qui gère la communication matérielle.\n3. **Détection de personne** : L'automatisation des lumières via des capteurs de présence pour optimiser la consommation énergétique.\n\n## Défis techniques\nL'un des plus grands défis a été de faire communiquer l'interface web haut niveau avec le bus de terrain KNX en temps réel, tout en gérant la logique des capteurs de détection. Cela m'a permis de travailler sur toute la chaîne, du matériel (hardware) jusqu'au logiciel (software).\n\n*Des photos et schémas du projet arriveront prochainement...*",
+			"date": "2023-06-15",
+			"readTime": "5 min",
+			"translations": {
+				"en": {
+					"title": "Final Project: KNX Light Control & Automation",
+					"summary": "A look back at my final apprenticeship project combining KNX home automation, presence detection, and a web interface.",
+					"content": "# Final Project: KNX Light Control & Automation\n\nMy final apprenticeship project was a complete and exciting endeavor, bringing together everything I had learned in electronics and computer science.\n\n## The Concept\nThe goal was to design a smart lighting control system. The main idea was to combine the robustness of the **KNX** standard (widely used in home automation and industry) with modern automation features.\n\n## Key Features\n1. **Web Interface (Scheduling)**: A web interface allowing users to schedule turn-on and turn-off times.\n2. **KNX Controller**: The core of the system managing hardware communication.\n3. **Presence Detection**: Automating lights via presence sensors to optimize energy consumption.\n\n## Technical Challenges\nOne of the biggest challenges was making the high-level web interface communicate with the KNX fieldbus in real-time, while managing the logic of the detection sensors. This allowed me to work on the entire chain, from hardware to software.\n\n*Photos and schematics of the project will arrive soon...*"
+				}
+			}
+		},
+		{
+			"id": "love-box",
+			"slug": "creation-de-la-love-box",
+			"title": "Création de la Love Box (IoT)",
+			"summary": "Comment j'ai conçu une boîte connectée pour transmettre des photos et des dessins à distance.",
+			"content": "# Création de la Love Box\n\nDans un monde où les messages instantanés sont devenus banals, j'ai voulu créer un objet tangible et émotionnel : la **Love Box**.\n\n## Qu'est-ce que c'est ?\nIl s'agit d'une petite boîte connectée (IoT) qui permet de recevoir des images, des dessins ou des petits messages. Quand un nouveau message arrive, un indicateur visuel (ou mécanique) prévient la personne. En ouvrant la boîte, elle découvre le dessin sur un écran.\n\n## Conception Embarquée\nCe projet mêle plusieurs compétences :\n- **Microcontrôleur** : Pour gérer la connexion Wi-Fi et l'écran.\n- **Électronique** : Conception du circuit d'alimentation et gestion de l'écran.\n- **Backend / API** : Un système pour envoyer les images depuis un smartphone vers la boîte.\n\nC'est un excellent exemple de la façon dont les systèmes embarqués peuvent être utilisés pour créer des objets poétiques et connectés.",
+			"date": "2023-11-10",
+			"readTime": "4 min",
+			"translations": {
+				"en": {
+					"title": "Creating the Love Box (IoT)",
+					"summary": "How I designed a connected box to transmit photos and drawings remotely.",
+					"content": "# Creating the Love Box\n\nIn a world where instant messages have become mundane, I wanted to create a tangible and emotional object: the **Love Box**.\n\n## What is it?\nIt's a small connected box (IoT) that allows receiving images, drawings, or short messages. When a new message arrives, a visual (or mechanical) indicator alerts the person. Upon opening the box, they discover the drawing on a screen.\n\n## Embedded Design\nThis project combines several skills:\n- **Microcontroller**: To manage the Wi-Fi connection and the screen.\n- **Electronics**: Power circuit design and screen management.\n- **Backend / API**: A system to send images from a smartphone to the box.\n\nIt's an excellent example of how embedded systems can be used to create poetic and connected objects."
+				}
+			}
+		},
+		{
+			"id": "light-trainer",
+			"slug": "light-trainer-sport",
+			"title": "Light Trainer : L'électronique au service du sport",
+			"summary": "Développement d'un système de lumières réactives pour améliorer les réflexes des sportifs.",
+			"content": "# Light Trainer\n\nLe **Light Trainer** est un projet pensé pour les sportifs, visant à améliorer leur temps de réaction et leur agilité.\n\n## Le principe\nLe système est composé de plusieurs \"plots\" lumineux disposés autour du sportif. Lorsqu'une lumière s'allume, l'athlète doit l'éteindre le plus rapidement possible en passant sa main ou son pied à proximité (grâce à un capteur).\n\n## Aspect Technique\n- **Communication sans fil** : Les différents plots doivent communiquer entre eux ou avec un maître avec une latence minimale.\n- **Capteurs de proximité** : Pour détecter l'action de l'athlète sans contact physique violent.\n\nVoici un exemple simplifié du code d'interruption pour détecter la main du sportif sur un plot :\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nCe projet m'a permis d'approfondir la conception de systèmes embarqués distribués et temps réel.",
+			"date": "2024-02-05",
+			"readTime": "6 min",
+			"translations": {
+				"en": {
+					"title": "Light Trainer: Electronics for Sports",
+					"summary": "Development of a reactive light system to improve athletes' reflexes.",
+					"content": "# Light Trainer\n\nThe **Light Trainer** is a project designed for athletes, aiming to improve their reaction time and agility.\n\n## The Concept\nThe system consists of several luminous \"pods\" arranged around the athlete. When a light turns on, the athlete must turn it off as quickly as possible by passing their hand or foot nearby (thanks to a sensor).\n\n## Technical Aspect\n- **Wireless Communication**: The different pods must communicate with each other or with a master with minimal latency.\n- **Proximity Sensors**: To detect the athlete's action without violent physical contact.\n\nHere is a simplified example of the interrupt code to detect the athlete's hand on a pod:\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nThis project allowed me to deepen my knowledge of distributed and real-time embedded systems design."
+				}
+			}
+		},
+		{
+			"id": "podium",
+			"slug": "podium-app-agres",
+			"title": "Podium : Application de notation pour les agrès",
+			"summary": "Une application logicielle pour gérer les scores lors des compétitions de gymnastique aux agrès.",
+			"content": "# Podium\n\nLes compétitions de gymnastique aux agrès nécessitent une gestion rigoureuse des notes, souvent complexe à gérer avec de simples feuilles de papier. C'est pourquoi j'ai développé **Podium**.\n\n## Fonctionnalités\n- Saisie rapide des notes par les juges.\n- Calcul automatique des classements.\n- Affichage en temps réel pour le public.\n\nCe projet montre ma capacité à créer des applications logicielles complètes répondant à un besoin métier spécifique, en dehors de la programmation bas niveau.",
+			"date": "2024-04-20",
+			"readTime": "3 min",
+			"translations": {
+				"en": {
+					"title": "Podium: Scoring App for Gymnastics",
+					"summary": "A software application to manage scores during gymnastics competitions.",
+					"content": "# Podium\n\nGymnastics competitions require rigorous score management, often complex to handle with simple sheets of paper. That's why I developed **Podium**.\n\n## Features\n- Quick score entry by judges.\n- Automatic ranking calculation.\n- Real-time display for the audience.\n\nThis project demonstrates my ability to create complete software applications meeting a specific business need, outside of low-level programming."
+				}
+			}
+		},
+		{
+			"id": "1782215445950",
+			"title": "Test code",
+			"slug": "test-code",
+			"summary": "test de la syntaxe de code",
+			"content": "# Test\n\nceci est du code python :\n\n```python\ntest = 2\ntest + 2\nprint(test)\n\nif test == 4 :\n    print(\"HOURA\")\n```",
+			"date": "2026-06-23",
+			"readTime": "1 min",
+			"isDraft": false,
+			"translations": {
+				"en": {
+					"title": "Test code",
+					"summary": "testing the code syntax",
+					"content": "# Test\n\nthis is python code:\n\n```python\ntest = 2\ntest + 2\nprint(test)\n\nif test == 4 :\n    print(\"HOURA\")\n```"
+				}
+			}
+		}
+	]
 }

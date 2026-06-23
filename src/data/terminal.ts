@@ -41,7 +41,8 @@ export const VFS: Record<string, FileSystemNode> = {
 						permissions: "-rw-r--r--",
 						size: "84B",
 						date: "Jun 01 23:45",
-						content: "Email: contact me via the interface\nGitHub: github.com/RobinForestier",
+						content:
+							"Email: contact me via the interface\nGitHub: github.com/RobinForestier",
 					},
 				},
 			},

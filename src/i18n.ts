@@ -35,12 +35,14 @@ const resources = {
 				skill_hw: "Hardware & Systems",
 				skill_lang: "Languages",
 				skill_tools: "Tools & Env",
-				quote: "\"Simplicity is the ultimate sophistication.\" — Leonardo da Vinci",
+				quote:
+					'"Simplicity is the ultimate sophistication." — Leonardo da Vinci',
 			},
 			contact: {
 				title: "[Contact_Me]",
 				cmd: "./contact.sh",
-				intro: "Looking for an embedded systems developer or simply want to chat? Send me a signal. I'm always open to new opportunities and interesting technical discussions.",
+				intro:
+					"Looking for an embedded systems developer or simply want to chat? Send me a signal. I'm always open to new opportunities and interesting technical discussions.",
 			},
 			common: {
 				loading: "Loading_Data...",
@@ -111,12 +113,14 @@ const resources = {
 				skill_hw: "Matériel & Systèmes",
 				skill_lang: "Langages",
 				skill_tools: "Outils & Env",
-				quote: "\"La simplicité est la sophistication suprême.\" — Léonard de Vinci",
+				quote:
+					'"La simplicité est la sophistication suprême." — Léonard de Vinci',
 			},
 			contact: {
 				title: "[Me_Contacter]",
 				cmd: "./contact.sh",
-				intro: "Vous cherchez un développeur en systèmes embarqués ou vous souhaitez simplement discuter ? Envoyez-moi un signal. Je suis toujours ouvert aux nouvelles opportunités et aux discussions techniques.",
+				intro:
+					"Vous cherchez un développeur en systèmes embarqués ou vous souhaitez simplement discuter ? Envoyez-moi un signal. Je suis toujours ouvert aux nouvelles opportunités et aux discussions techniques.",
 			},
 			common: {
 				loading: "Chargement_Données...",

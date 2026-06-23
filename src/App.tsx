@@ -4,12 +4,12 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminLogin from "./pages/AdminLogin";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Projects from "./pages/Projects";
 import ServerError from "./pages/ServerError";
 import Terminal from "./pages/Terminal";
-import Contact from "./pages/Contact";
 
 function App() {
 	return (

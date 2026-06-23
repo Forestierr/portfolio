@@ -1,5 +1,6 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import SkillCard from "../components/SkillCard";
 import TerminalPrompt from "../components/TerminalPrompt";
@@ -17,17 +18,14 @@ const Home: React.FC = () => {
 
 				<div className="pl-0 sm:pl-4 md:pl-8 border-l-0 sm:border-l-2 border-white/20 mt-4 space-y-6">
 					<h1 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none">
-						Fullstack Developer <br />
-						<span className="bg-white text-black px-2 inline-block mt-2 sm:mt-0">
-							Systems Enthusiast
+						{t("home.hero_title_1")} <br />
+						<span className="bg-white text-black px-2 inline-block mt-2 sm:mt-0 text-xl sm:text-3xl md:text-4xl align-top font-bold tracking-normal">
+							{t("home.hero_title_2")}
 						</span>
 					</h1>
 
 					<p className="text-base sm:text-lg max-w-2xl leading-relaxed opacity-80">
-						Passionate about building efficient, scalable, and minimalist
-						software. I specialize in React, TypeScript, and the surrounding
-						ecosystem, with a deep love for terminal-based workflows and
-						monochrome aesthetics.
+						{t("home.bio")}
 					</p>
 
 					<div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -35,49 +33,49 @@ const Home: React.FC = () => {
 							type="button"
 							className="terminal-button uppercase font-bold tracking-widest text-sm sm:text-base"
 						>
-							Download_CV.pdf
+							{t("home.cv_btn")}
 						</button>
-						<button
-							type="button"
-							className="terminal-button uppercase font-bold tracking-widest opacity-60 hover:opacity-100 text-sm sm:text-base"
+						<Link
+							to="/contact"
+							className="terminal-button uppercase font-bold tracking-widest opacity-80 hover:opacity-100 text-sm sm:text-base text-center inline-block"
 						>
-							Contact_Me
-						</button>
+							{t("home.contact_btn")}
+						</Link>
 					</div>
 				</div>
 			</section>
 
 			<section>
 				<TerminalPrompt path="~">
-					<span className="text-white">cat skills.json</span>
+					<span className="text-white">{t("home.cat_skills")}</span>
 				</TerminalPrompt>
 
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 pl-0 sm:pl-4 md:pl-8">
 					<SkillCard
-						title="Frontend"
+						title={t("home.skill_hw")}
 						skills={[
-							"React / Next.js",
+							"Microcontrollers",
+							"VHDL / FPGA",
+							"Linux Drivers",
+							"Electronics (CFC)",
+						]}
+					/>
+					<SkillCard
+						title={t("home.skill_lang")}
+						skills={[
+							"C / C++",
+							"Java",
+							"Python",
 							"TypeScript",
-							"Tailwind CSS",
-							"Redux / Zustand",
 						]}
 					/>
 					<SkillCard
-						title="Backend"
+						title={t("home.skill_tools")}
 						skills={[
-							"Node.js / Express",
-							"PostgreSQL / MongoDB",
-							"GraphQL / REST",
-							"Docker / Kubernetes",
-						]}
-					/>
-					<SkillCard
-						title="Tools"
-						skills={[
-							"Git / GitHub Actions",
-							"Neovim / Tmux",
 							"Linux (Arch/Debian)",
-							"AWS / Vercel",
+							"Git / GitHub",
+							"Oscilloscopes",
+							"Neovim / Tmux",
 						]}
 					/>
 				</div>
@@ -85,7 +83,7 @@ const Home: React.FC = () => {
 
 			<section className="text-center py-12 border-t-2 border-white/10">
 				<p className="text-gray-500 italic">
-					"Simplicity is the ultimate sophistication." — Leonardo da Vinci
+					{t("home.quote")}
 				</p>
 			</section>
 		</div>

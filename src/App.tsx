@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound";
 import Projects from "./pages/Projects";
 import ServerError from "./pages/ServerError";
 import Terminal from "./pages/Terminal";
+import Contact from "./pages/Contact";
 
 function App() {
 	return (
@@ -22,6 +23,7 @@ function App() {
 					<Route path="/admin" element={<AdminLogin />} />
 					<Route path="/admin/dashboard" element={<AdminDashboard />} />
 					<Route path="/terminal" element={<Terminal />} />
+					<Route path="/contact" element={<Contact />} />
 					<Route path="/500" element={<ServerError />} />
 					<Route path="*" element={<NotFound />} />
 				</Routes>

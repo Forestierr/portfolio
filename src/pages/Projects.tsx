@@ -24,7 +24,10 @@ const Projects: React.FC = () => {
 				description.toLowerCase().includes(query) ||
 				p.tags.some((tag) => tag.toLowerCase().includes(query))
 			);
-		});
+		})
+		.sort(
+			(a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime(),
+		);
 
 	return (
 		<div className="space-y-8">

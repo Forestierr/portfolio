@@ -11,32 +11,66 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
-		id: "1",
-		title: "TERMINAL_OS_CLONE",
+		id: "tpi-knx",
+		title: "TPI: Contrôle de Lumière KNX",
 		description:
-			"A fully functional terminal emulator built with React and Xterm.js. Supports custom commands and file system simulation.",
-		tags: ["React", "TypeScript", "Xterm.js"],
-		link: "https://example.com/project1",
-		repo: "https://github.com/user/project1",
-		date: "2024-03",
+			"Travail de fin d'apprentissage. Système de contrôle d'éclairage KNX avec automatisation par détection de présence et interface web pour la gestion des horaires.",
+		tags: ["KNX", "Domotique", "Web", "Automatisation"],
+		link: "#",
+		date: "2023",
 	},
 	{
-		id: "2",
-		title: "MINIMAL_MARKDOWN_PARSER",
+		id: "light-trainer",
+		title: "Light Trainer",
 		description:
-			"High-performance markdown to HTML converter with support for custom terminal-style extensions.",
-		tags: ["Node.js", "AST", "Regex"],
-		link: "https://example.com/project2",
-		date: "2024-01",
+			"Système de lumière d'entraînement conçu pour améliorer les réflexes et la réactivité des sportifs.",
+		tags: ["Électronique", "Systèmes Embarqués", "Sport"],
+		link: "#",
+		date: "2024",
 	},
 	{
-		id: "3",
-		title: "NEO_VIM_CONFIG_GEN",
+		id: "podium",
+		title: "Podium",
 		description:
-			"Interactive CLI tool to generate optimized Lua configurations for Neovim based on user preferences.",
-		tags: ["Go", "CLI", "Lua"],
-		link: "https://example.com/project3",
-		repo: "https://github.com/user/project3",
-		date: "2023-11",
+			"Application de notation et de suivi des scores spécialement conçue pour les compétitions d'agrès.",
+		tags: ["Développement Logiciel", "Application", "Sport"],
+		link: "#",
+		date: "2024",
+	},
+	{
+		id: "love-box",
+		title: "Love Box",
+		description:
+			"Boîte connectée permettant d'envoyer et de recevoir des dessins et des photos pour garder le contact avec ses proches.",
+		tags: ["IoT", "Hardware", "Systèmes Embarqués"],
+		link: "#",
+		date: "2023",
+	},
+	{
+		id: "bibliotheque",
+		title: "Bibliothèque",
+		description:
+			"Application de gestion de bibliothèque simplifiée, pensée pour aider les professeurs d'école à gérer leurs livres.",
+		tags: ["Web", "Application", "Éducation"],
+		link: "#",
+		date: "2023",
+	},
+	{
+		id: "genius-square-solver",
+		title: "Genius-Square Solver",
+		description:
+			"Algorithme de résolution pour le jeu de réflexion Genius-Square, capable de trouver toutes les combinaisons possibles.",
+		tags: ["Algorithmique", "C/C++", "Logique"],
+		link: "#",
+		date: "2024",
+	},
+	{
+		id: "portfolio",
+		title: "Portfolio V2",
+		description:
+			"Mon site web personnel au style terminal. Développé pour mettre en valeur mes compétences en informatique et en systèmes embarqués.",
+		tags: ["React", "TypeScript", "Web"],
+		link: "#",
+		date: "2024",
 	},
 ];

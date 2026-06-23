@@ -15,14 +15,75 @@ import {
 	ROOB_ASCII,
 	VFS,
 } from "../data/terminal";
+import { useFetch } from "../hooks/useFetch";
+import type { BlogPost, Project } from "../types";
 
 const MAX_HISTORY_LINES = 100;
 
 const Terminal: React.FC = () => {
 	const { t, i18n } = useTranslation();
+	const { data: projectsData } = useFetch<Project[]>("/api/projects");
+	const { data: blogData } = useFetch<BlogPost[]>("/api/blog");
+
 	const [history, setHistory] = useState<
 		{ input?: string; output: string[]; path?: string[] }[]
 	>([]);
+	const [fileSystem, setFileSystem] = useState<Record<string, FileSystemNode>>(VFS);
+
+	// Update fileSystem dynamically when data arrives
+	useEffect(() => {
+		const newFs = { ...VFS };
+		const lang = i18n.language as "en" | "fr";
+
+		if (projectsData) {
+			const projChildren: Record<string, FileSystemNode> = {};
+			projectsData
+				.filter((p) => !p.isDraft)
+				.forEach((p) => {
+					const title = p.translations?.[lang]?.title || p.title;
+					const desc = p.translations?.[lang]?.description || p.description;
+					projChildren[`${p.id}.md`] = {
+						type: "file",
+						permissions: "-rwxr-xr-x",
+						size: "1.2K",
+						date: p.date,
+						content: `# ${title}\n\n${desc}\n\nTags: ${p.tags.join(", ")}\nLink: ${p.link}`,
+					};
+				});
+			newFs.projects = {
+				type: "dir",
+				permissions: "drwxr-xr-x",
+				size: "4.0K",
+				date: "Jun 01 23:30",
+				children: projChildren,
+			};
+		}
+
+		if (blogData) {
+			const blogChildren: Record<string, FileSystemNode> = {};
+			blogData
+				.filter((p) => !p.isDraft)
+				.forEach((p) => {
+					const content = p.translations?.[lang]?.content || p.content;
+					blogChildren[`${p.slug}.md`] = {
+						type: "file",
+						permissions: "-rw-r--r--",
+						size: "2.4K",
+						date: p.date,
+						content: content,
+					};
+				});
+			newFs.blog = {
+				type: "dir",
+				permissions: "drwxr-xr-x",
+				size: "4.0K",
+				date: "Jun 01 23:30",
+				children: blogChildren,
+			};
+		}
+
+		setFileSystem(newFs);
+	}, [projectsData, blogData, i18n.language]);
 
 	// Initial welcome message
 	useEffect(() => {
@@ -126,7 +187,7 @@ const Terminal: React.FC = () => {
 	}, [isMoon]);
 
 	const getDir = (pathArr: string[]) => {
-		let curr: FileSystemNode | undefined = { type: "dir", children: VFS };
+		let curr: FileSystemNode | undefined = { type: "dir", children: fileSystem };
 		for (const p of pathArr) {
 			if (curr?.children) curr = curr.children[p];
 			else return null;
@@ -282,6 +343,8 @@ const Terminal: React.FC = () => {
 					"  man <cmd>      Show manual for command",
 					"  htop           Interactive process viewer (press q to quit)",
 					"  ping <host>    Ping a host",
+					"  dmesg          Print kernel ring buffer",
+					"  i2cdetect      Detect I2C chips",
 					"  lang <fr|en>   Change interface language",
 					"  clear          Clear terminal",
 					"  goto <page>    Navigate to pages",
@@ -424,13 +487,38 @@ const Terminal: React.FC = () => {
 				if (["moon", "lune"].includes(dest)) {
 					setIsMoon(true);
 					output = ["Initiating orbit... target: MOON"];
-				} else if (["home", "/", "projects", "blog"].includes(dest)) {
+				} else if (["home", "/", "projects", "blog", "contact"].includes(dest)) {
 					const target = dest === "home" || dest === "/" ? "/" : `/${dest}`;
 					output = [`Navigating to ${target}...`];
 					setTimeout(() => navigate(target), 1000);
 				} else output = [`goto: ${args[0]}: unknown destination`];
 				break;
 			}
+			case "dmesg":
+				output = [
+					"[    0.000000] Linux version 5.15.0-generic (gcc (Debian 10.2.1-6) 10.2.1 20210110) #1 SMP Debian 5.15.0",
+					"[    2.345612] usb 1-1: new high-speed USB device number 2 using xhci_hcd",
+					"[    2.489123] usb 1-1: New USB device found, idVendor=0483, idProduct=374b",
+					"[    2.489126] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3",
+					"[    2.489128] usb 1-1: Product: KNX Controller Interface",
+					"[    2.489130] usb 1-1: Manufacturer: Robin Forestier",
+					"[    2.492000] ch341 1-1:1.0: ch341-uart converter detected",
+					"[    2.493120] usb 1-1: ch341-uart converter now attached to ttyUSB0"
+				];
+				break;
+			case "i2cdetect":
+				output = [
+					"     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f",
+					"00:          -- -- -- -- -- -- -- -- -- -- -- -- --",
+					"10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --",
+					"20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --",
+					"30: -- -- -- -- -- -- -- -- -- -- -- -- 3c -- -- --",
+					"40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --",
+					"50: 50 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --",
+					"60: -- -- -- -- -- -- -- -- 68 -- -- -- -- -- -- --",
+					"70: -- -- -- -- -- -- -- --"
+				];
+				break;
 			case "matrix":
 				setIsMatrix(true);
 				output = ["Waking up... follow the white rabbit."];

@@ -26,7 +26,7 @@ export const VFS: Record<string, FileSystemNode> = {
 						size: "156B",
 						date: "Jun 01 23:40",
 						content:
-							"Welcome to my interactive terminal. You can explore the site using CLI commands.",
+							"Welcome to my interactive terminal. Try new hardware commands like 'dmesg' or 'i2cdetect' to explore my embedded systems background.",
 					},
 					"about.md": {
 						type: "file",
@@ -34,14 +34,14 @@ export const VFS: Record<string, FileSystemNode> = {
 						size: "210B",
 						date: "Jun 01 23:42",
 						content:
-							"# About Me\nI am a Fullstack Developer specializing in React and Systems Design.",
+							"# About Me\nI am Robin Forestier, a developer based in Switzerland specializing in embedded systems, microcontrollers, and low-level programming.",
 					},
 					"contact.txt": {
 						type: "file",
 						permissions: "-rw-r--r--",
 						size: "84B",
 						date: "Jun 01 23:45",
-						content: "Email: contact@example.com\nGitHub: github.com/user",
+						content: "Email: contact me via the interface\nGitHub: github.com/RobinForestier",
 					},
 				},
 			},
@@ -159,9 +159,19 @@ export const COMMAND_MANUALS: Record<string, string[]> = {
 	],
 	goto: [
 		"goto - portfolio custom navigation command",
-		"Usage: goto [home|projects|blog]",
+		"Usage: goto [home|projects|blog|contact]",
 	],
 	lang: ["lang - change the system language", "Usage: lang [fr|en]"],
+	dmesg: [
+		"dmesg - print or control the kernel ring buffer",
+		"Usage: dmesg",
+		"Description: Displays messages from the kernel, typically used to view hardware connection logs.",
+	],
+	i2cdetect: [
+		"i2cdetect - detect I2C chips",
+		"Usage: i2cdetect",
+		"Description: Scans the I2C bus for devices and outputs a table with the list of detected devices on the bus.",
+	],
 	"camera.sh": [
 		"camera.sh - ASCII webcam stream",
 		"Usage: camera.sh",

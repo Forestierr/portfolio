@@ -34,6 +34,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 		{ to: "/projects", label: t("nav.projects") },
 		{ to: "/blog", label: t("nav.blog") },
 		{ to: "/terminal", label: t("nav.terminal") },
+		{ to: "/contact", label: t("nav.contact") || "[Contact]" },
 	];
 
 	return (

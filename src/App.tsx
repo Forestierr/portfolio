@@ -7,6 +7,7 @@ import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import ProjectDetail from "./pages/ProjectDetail";
 import Projects from "./pages/Projects";
 import ServerError from "./pages/ServerError";
 import Terminal from "./pages/Terminal";
@@ -18,6 +19,7 @@ function App() {
 				<Routes>
 					<Route path="/" element={<Home />} />
 					<Route path="/projects" element={<Projects />} />
+					<Route path="/projects/:id" element={<ProjectDetail />} />
 					<Route path="/blog" element={<Blog />} />
 					<Route path="/blog/:slug" element={<BlogPost />} />
 					<Route path="/admin" element={<AdminLogin />} />

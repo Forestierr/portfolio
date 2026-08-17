@@ -176,7 +176,14 @@ app.delete("/api/blog/:id", async (req, res) => {
 // Sitemap Endpoint
 app.get("/sitemap.xml", async (req, res) => {
 	const data = await readData();
-	const baseUrl = process.env.BASE_URL || `http://${req.headers.host}`;
+
+	// Detect protocol: respect BASE_URL env var, then x-forwarded-proto (reverse proxy), then fallback
+	const proto = process.env.BASE_URL
+		? null
+		: req.headers["x-forwarded-proto"] || req.protocol || "http";
+	const baseUrl =
+		process.env.BASE_URL ||
+		`${proto}://${req.headers["x-forwarded-host"] || req.headers.host}`;
 
 	const filteredProjects = data.projects.filter((p) => p.isDraft !== true);
 	const filteredBlogPosts = data.blogPosts.filter((p) => p.isDraft !== true);
@@ -188,6 +195,11 @@ app.get("/sitemap.xml", async (req, res) => {
 					"2024-01-01",
 				)
 			: new Date().toISOString().split("T")[0];
+
+	const projectEntries = filteredProjects.map(
+		(p) =>
+			`<url><loc>${baseUrl}/projects/${p.id}</loc><lastmod>${p.date || new Date().toISOString().split("T")[0]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`,
+	);
 
 	const blogEntries = filteredBlogPosts.map(
 		(p) =>
@@ -214,6 +226,7 @@ app.get("/sitemap.xml", async (req, res) => {
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  ${projectEntries.join("\n  ")}
   ${blogEntries.join("\n  ")}
 </urlset>`;
 

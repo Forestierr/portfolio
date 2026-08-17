@@ -1,5 +1,6 @@
 import { Calendar, ExternalLink, GitBranch as Github, Tag } from "lucide-react";
 import type React from "react";
+import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 
 interface ProjectCardProps {
@@ -10,9 +11,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 	return (
 		<div className="border-2 border-white p-4 sm:p-6 hover:bg-white hover:text-black transition-all duration-300 group">
 			<div className="flex justify-between items-start mb-4 gap-2">
-				<h3 className="text-lg sm:text-xl font-bold uppercase tracking-tighter">
+				<Link
+					to={`/projects/${project.id}`}
+					className="text-lg sm:text-xl font-bold uppercase tracking-tighter hover:underline"
+				>
 					{project.title}
-				</h3>
+				</Link>
 				<div className="flex gap-3 pt-1">
 					{project.repo && (
 						<a
@@ -20,6 +24,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 							target="_blank"
 							rel="noopener noreferrer"
 							className="group-hover:text-black"
+							onClick={(e) => e.stopPropagation()}
 						>
 							<Github size={20} />
 						</a>
@@ -29,6 +34,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 						target="_blank"
 						rel="noopener noreferrer"
 						className="group-hover:text-black"
+						onClick={(e) => e.stopPropagation()}
 					>
 						<ExternalLink size={20} />
 					</a>

@@ -1,8 +1,9 @@
 import type React from "react";
 import { useState } from "react";
+import type { Components } from "react-markdown";
+import ReactMarkdown from "react-markdown";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
-
 import c from "react-syntax-highlighter/dist/esm/languages/prism/c";
 import cpp from "react-syntax-highlighter/dist/esm/languages/prism/cpp";
 import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
@@ -10,6 +11,7 @@ import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
 import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
 import vhdl from "react-syntax-highlighter/dist/esm/languages/prism/vhdl";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import remarkGfm from "remark-gfm";
 
 SyntaxHighlighter.registerLanguage("c", c);
 SyntaxHighlighter.registerLanguage("cpp", cpp);
@@ -19,7 +21,7 @@ SyntaxHighlighter.registerLanguage("bash", bash);
 SyntaxHighlighter.registerLanguage("json", json);
 SyntaxHighlighter.registerLanguage("vhdl", vhdl);
 
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 
 interface MarkdownRendererProps {
 	content: string;
@@ -81,94 +83,142 @@ const CodeBlock = ({
 };
 
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
-	// Simple custom markdown parser that supports code blocks
-	const blocks: React.ReactNode[] = [];
-	let currentCodeBlock: { language: string; lines: string[] } | null = null;
-	const lines = content.split("\n");
+	const components: Components = {
+		// Headings
+		h1: ({ children }) => (
+			<h1 className="text-4xl mt-12 mb-6 uppercase tracking-tighter font-black">
+				{children}
+			</h1>
+		),
+		h2: ({ children }) => (
+			<h2 className="text-2xl mt-8 mb-4 uppercase tracking-tighter font-black">
+				{children}
+			</h2>
+		),
+		h3: ({ children }) => (
+			<h3 className="text-xl mt-6 mb-3 font-bold uppercase tracking-tighter">
+				{children}
+			</h3>
+		),
 
-	let keyCounter = 0;
+		// Paragraph
+		p: ({ children }) => (
+			<p className="mb-4 leading-relaxed text-lg opacity-90">{children}</p>
+		),
 
-	for (let i = 0; i < lines.length; i++) {
-		const line = lines[i];
+		// Links — open in new tab with external icon
+		a: ({ href, children }) => (
+			<a
+				href={href}
+				target="_blank"
+				rel="noopener noreferrer"
+				className="terminal-link inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-80"
+			>
+				{children}
+				<ExternalLink size={12} className="inline shrink-0" />
+			</a>
+		),
 
-		if (line.trim().startsWith("```")) {
-			if (currentCodeBlock !== null) {
-				// End of code block
-				blocks.push(
-					<CodeBlock
-						key={`code-${keyCounter++}`}
-						language={currentCodeBlock.language}
-						value={currentCodeBlock.lines.join("\n")}
-					/>,
+		// Bold & italic
+		strong: ({ children }) => (
+			<strong className="text-white bg-white/10 px-1">{children}</strong>
+		),
+		em: ({ children }) => <em className="italic opacity-80">{children}</em>,
+
+		// Unordered list
+		ul: ({ children }) => (
+			<ul className="list-none mb-4 space-y-1 pl-4">{children}</ul>
+		),
+		// Ordered list
+		ol: ({ children }) => (
+			<ol className="list-decimal list-inside mb-4 space-y-1 pl-4">
+				{children}
+			</ol>
+		),
+		li: ({ children }) => (
+			<li className="flex items-start gap-2 leading-relaxed opacity-90">
+				<span className="text-white/50 shrink-0">›</span>
+				<span>{children}</span>
+			</li>
+		),
+
+		// Blockquote
+		blockquote: ({ children }) => (
+			<blockquote className="border-l-4 border-white/40 pl-4 my-4 italic opacity-70">
+				{children}
+			</blockquote>
+		),
+
+		// Inline code
+		code: ({ children, className }) => {
+			// Block code is handled by the `pre` renderer below
+			const isInline = !className;
+			if (isInline) {
+				return (
+					<code className="bg-white/10 text-white px-1.5 py-0.5 font-mono text-sm rounded-none border border-white/20">
+						{children}
+					</code>
 				);
-				currentCodeBlock = null;
-			} else {
-				// Start of code block
-				const language = line.trim().slice(3).trim();
-				currentCodeBlock = { language, lines: [] };
 			}
-			continue;
-		}
+			return <code className={className}>{children}</code>;
+		},
 
-		if (currentCodeBlock !== null) {
-			currentCodeBlock.lines.push(line);
-			continue;
-		}
+		// Code block (fenced)
+		pre: ({ children }) => {
+			// Extract language and value from the nested <code> element
+			const child = children as React.ReactElement<{
+				className?: string;
+				children?: string;
+			}>;
+			const className = child?.props?.className || "";
+			const language = className.replace("language-", "") || "text";
+			const value = String(child?.props?.children || "").replace(/\n$/, "");
+			return <CodeBlock language={language} value={value} />;
+		},
 
-		// Normal text parsing
-		if (line.startsWith("# ")) {
-			blocks.push(
-				<h1
-					key={`h1-${keyCounter++}`}
-					className="text-4xl mt-12 mb-6 uppercase tracking-tighter font-black"
-				>
-					{line.replace("# ", "")}
-				</h1>,
-			);
-		} else if (line.startsWith("## ")) {
-			blocks.push(
-				<h2
-					key={`h2-${keyCounter++}`}
-					className="text-2xl mt-8 mb-4 uppercase tracking-tighter font-black"
-				>
-					{line.replace("## ", "")}
-				</h2>,
-			);
-		} else if (line.startsWith("### ")) {
-			blocks.push(
-				<h3
-					key={`h3-${keyCounter++}`}
-					className="text-xl mt-6 mb-3 font-bold uppercase tracking-tighter"
-				>
-					{line.replace("### ", "")}
-				</h3>,
-			);
-		} else if (line.trim() === "") {
-			blocks.push(<br key={`br-${keyCounter++}`} />);
-		} else {
-			// Very simple bold parsing (**text**)
-			const parts = line.split(/(\*\*.*?\*\*)/g);
-			blocks.push(
-				<p
-					key={`p-${keyCounter++}`}
-					className="mb-4 leading-relaxed text-lg opacity-90"
-				>
-					{parts.map((part, idx) => {
-						if (part.startsWith("**") && part.endsWith("**")) {
-							return (
-								<strong key={idx} className="text-white bg-white/10 px-1">
-									{part.slice(2, -2)}
-								</strong>
-							);
-						}
-						return part;
-					})}
-				</p>,
-			);
-		}
-	}
+		// Horizontal rule
+		hr: () => <hr className="border-white/20 my-8" />,
 
-	return <div className="prose prose-invert max-w-none">{blocks}</div>;
+		// Tables (GFM)
+		table: ({ children }) => (
+			<div className="overflow-x-auto my-6">
+				<table className="w-full border-collapse border border-white/20 text-sm">
+					{children}
+				</table>
+			</div>
+		),
+		thead: ({ children }) => <thead className="bg-white/10">{children}</thead>,
+		tr: ({ children }) => (
+			<tr className="border-b border-white/20">{children}</tr>
+		),
+		th: ({ children }) => (
+			<th className="px-4 py-2 text-left font-bold uppercase tracking-wider border-r border-white/20 last:border-r-0">
+				{children}
+			</th>
+		),
+		td: ({ children }) => (
+			<td className="px-4 py-2 border-r border-white/20 last:border-r-0 opacity-90">
+				{children}
+			</td>
+		),
+
+		// Images
+		img: ({ src, alt }) => (
+			<img
+				src={src}
+				alt={alt}
+				className="max-w-full my-6 border border-white/20"
+			/>
+		),
+	};
+
+	return (
+		<div className="prose prose-invert max-w-none">
+			<ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+				{content}
+			</ReactMarkdown>
+		</div>
+	);
 };
 
 export default MarkdownRenderer;

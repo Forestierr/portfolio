@@ -26,6 +26,48 @@ if (process.env.DEEPL_API_KEY) {
 app.use(cors());
 app.use(bodyParser.json());
 
+// Helper to resolve public base URL
+function getBaseUrl(req) {
+	if (process.env.BASE_URL) {
+		return process.env.BASE_URL.replace(/\/+$/, "");
+	}
+	const proto = req.headers["x-forwarded-proto"] || req.protocol || "http";
+	const host = req.headers["x-forwarded-host"] || req.headers.host;
+	return host ? `${proto}://${host}` : "https://rob1forest.com";
+}
+
+function escapeXml(str = "") {
+	return String(str)
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&apos;");
+}
+
+function sanitizeSlug(text = "") {
+	return String(text)
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+}
+
+// Dynamic robots.txt with absolute Sitemap URL
+app.get("/robots.txt", (req, res) => {
+	const baseUrl = getBaseUrl(req);
+	res.type("text/plain");
+	res.send(
+		`User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${baseUrl}/sitemap.xml\n`,
+	);
+});
+
+// Redirect legacy Livres en classe slug with trailing --
+app.get("/blog/du-neuf-pour-livres-en-classe--", (_req, res) => {
+	res.redirect(301, "/blog/du-neuf-pour-livres-en-classe");
+});
+
 // Static files (Production)
 const DIST_PATH = path.join(__dirname, "../dist");
 app.use(express.static(DIST_PATH));
@@ -138,7 +180,11 @@ app.get("/api/blog", async (_req, res) => {
 
 app.get("/api/blog/:slug", async (req, res) => {
 	const data = await readData();
-	const post = data.blogPosts.find((p) => p.slug === req.params.slug);
+	const requestedSlug = req.params.slug;
+	const normalizedSlug = sanitizeSlug(requestedSlug);
+	const post = data.blogPosts.find(
+		(p) => p.slug === requestedSlug || p.slug === normalizedSlug,
+	);
 	if (post) {
 		res.json(post);
 	} else {
@@ -148,7 +194,12 @@ app.get("/api/blog/:slug", async (req, res) => {
 
 app.post("/api/blog", async (req, res) => {
 	const data = await readData();
-	const newPost = { ...req.body, id: Date.now().toString() };
+	const slugSource = req.body.slug || req.body.title || "";
+	const newPost = {
+		...req.body,
+		slug: sanitizeSlug(slugSource),
+		id: Date.now().toString(),
+	};
 	data.blogPosts.push(newPost);
 	await writeData(data);
 	res.status(201).json(newPost);
@@ -158,7 +209,12 @@ app.put("/api/blog/:id", async (req, res) => {
 	const data = await readData();
 	const index = data.blogPosts.findIndex((p) => p.id === req.params.id);
 	if (index !== -1) {
-		data.blogPosts[index] = { ...req.body, id: req.params.id };
+		const slugSource = req.body.slug || req.body.title || "";
+		data.blogPosts[index] = {
+			...req.body,
+			slug: slugSource ? sanitizeSlug(slugSource) : data.blogPosts[index].slug,
+			id: req.params.id,
+		};
 		await writeData(data);
 		res.json(data.blogPosts[index]);
 	} else {
@@ -173,17 +229,57 @@ app.delete("/api/blog/:id", async (req, res) => {
 	res.status(204).end();
 });
 
+// RSS 2.0 Feed Endpoint
+app.get("/rss.xml", async (req, res) => {
+	const data = await readData();
+	const baseUrl = getBaseUrl(req);
+	const posts = (data.blogPosts || [])
+		.filter((p) => p.isDraft !== true)
+		.sort(
+			(a, b) =>
+				new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime(),
+		);
+
+	const items = posts
+		.map((p) => {
+			const link = `${baseUrl}/blog/${encodeURIComponent(p.slug)}`;
+			const pubDate = p.date
+				? new Date(p.date).toUTCString()
+				: new Date().toUTCString();
+			const categories = (p.tags || [])
+				.map((tag) => `<category>${escapeXml(tag)}</category>`)
+				.join("");
+			return `  <item>
+    <title>${escapeXml(p.title)}</title>
+    <link>${link}</link>
+    <guid isPermaLink="true">${link}</guid>
+    <pubDate>${pubDate}</pubDate>
+    <description>${escapeXml(p.summary || "")}</description>
+    ${categories}
+  </item>`;
+		})
+		.join("\n");
+
+	const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Robin Forestier — Blog</title>
+  <link>${baseUrl}/blog</link>
+  <description>Articles techniques sur les systèmes embarqués, le développement logiciel, Rust, ESP32 et l'outillage.</description>
+  <language>fr</language>
+  <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml" />
+${items}
+</channel>
+</rss>`;
+
+	res.header("Content-Type", "application/rss+xml; charset=utf-8");
+	res.send(rss);
+});
+
 // Sitemap Endpoint
 app.get("/sitemap.xml", async (req, res) => {
 	const data = await readData();
-
-	// Detect protocol: respect BASE_URL env var, then x-forwarded-proto (reverse proxy), then fallback
-	const proto = process.env.BASE_URL
-		? null
-		: req.headers["x-forwarded-proto"] || req.protocol || "http";
-	const baseUrl =
-		process.env.BASE_URL ||
-		`${proto}://${req.headers["x-forwarded-host"] || req.headers.host}`;
+	const baseUrl = getBaseUrl(req);
 
 	const filteredProjects = data.projects.filter((p) => p.isDraft !== true);
 	const filteredBlogPosts = data.blogPosts.filter((p) => p.isDraft !== true);
@@ -225,6 +321,16 @@ app.get("/sitemap.xml", async (req, res) => {
     <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/terminal</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   ${projectEntries.join("\n  ")}
   ${blogEntries.join("\n  ")}

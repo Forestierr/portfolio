@@ -1,7 +1,7 @@
 import { Calendar, ExternalLink, GitBranch as Github, Tag } from "lucide-react";
 import type React from "react";
 import { Link } from "react-router-dom";
-import type { Project } from "../data/projects";
+import type { Project } from "../types";
 
 interface ProjectCardProps {
 	project: Project;
@@ -23,21 +23,25 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 							href={project.repo}
 							target="_blank"
 							rel="noopener noreferrer"
+							aria-label={`${project.title} GitHub`}
 							className="group-hover:text-black"
 							onClick={(e) => e.stopPropagation()}
 						>
 							<Github size={20} />
 						</a>
 					)}
-					<a
-						href={project.link}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="group-hover:text-black"
-						onClick={(e) => e.stopPropagation()}
-					>
-						<ExternalLink size={20} />
-					</a>
+					{project.link && project.link !== "#" && (
+						<a
+							href={project.link}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`${project.title} Live Link`}
+							className="group-hover:text-black"
+							onClick={(e) => e.stopPropagation()}
+						>
+							<ExternalLink size={20} />
+						</a>
+					)}
 				</div>
 			</div>
 

@@ -54,7 +54,7 @@ const Home: React.FC = () => {
 					<SkillCard
 						title={t("home.skill_hw")}
 						skills={[
-							"Microcontrollers",
+							"ESP32 / Microcontrollers",
 							"VHDL / FPGA",
 							"Linux Drivers",
 							"Electronics (CFC)",
@@ -62,15 +62,20 @@ const Home: React.FC = () => {
 					/>
 					<SkillCard
 						title={t("home.skill_lang")}
-						skills={["C / C++", "Java", "Python", "TypeScript"]}
+						skills={[
+							"C / C++ / Rust",
+							"Python / Flask",
+							"TypeScript / Next.js",
+							"Java / Dart",
+						]}
 					/>
 					<SkillCard
 						title={t("home.skill_tools")}
 						skills={[
 							"Linux (Arch/Debian)",
+							"Docker / CI-CD",
 							"Git / GitHub",
-							"Oscilloscopes",
-							"Neovim / Tmux",
+							"Oscilloscopes / KiCad",
 						]}
 					/>
 				</div>

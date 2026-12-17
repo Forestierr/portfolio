@@ -6,22 +6,27 @@ import SEO from "../components/SEO";
 import TerminalPrompt from "../components/TerminalPrompt";
 import { useFetch } from "../hooks/useFetch";
 import type { Project } from "../types";
+import { getLocalizedLang } from "../utils/blog";
 
 const Projects: React.FC = () => {
 	const { t, i18n } = useTranslation();
 	const { data: projectList, loading } = useFetch<Project[]>("/api/projects");
 	const [searchQuery, setSearchQuery] = useState("");
+	const lang = getLocalizedLang(i18n.language);
 
 	const filteredProjects = (projectList || [])
 		.filter((p) => !p.isDraft)
+		.map((p) => ({
+			...p,
+			title: p.translations?.[lang]?.title || p.title,
+			description: p.translations?.[lang]?.description || p.description,
+			tags: p.translations?.[lang]?.tags || p.tags,
+		}))
 		.filter((p) => {
-			const lang = i18n.language as "en" | "fr";
-			const title = p.translations?.[lang]?.title || p.title;
-			const description = p.translations?.[lang]?.description || p.description;
 			const query = searchQuery.toLowerCase();
 			return (
-				title.toLowerCase().includes(query) ||
-				description.toLowerCase().includes(query) ||
+				p.title.toLowerCase().includes(query) ||
+				p.description.toLowerCase().includes(query) ||
 				p.tags.some((tag) => tag.toLowerCase().includes(query))
 			);
 		})
@@ -43,7 +48,7 @@ const Projects: React.FC = () => {
 						<span className="text-white opacity-50">$ grep</span>
 						<input
 							type="text"
-							placeholder="Filter_projects..."
+							placeholder={t("projects.filter_placeholder")}
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
 							className="bg-transparent border-none outline-none flex-grow text-white placeholder:text-white/30"
@@ -55,34 +60,30 @@ const Projects: React.FC = () => {
 					<div className="animate-pulse py-10 text-center uppercase">
 						{t("common.loading")}
 					</div>
+				) : filteredProjects.length === 0 ? (
+					<div className="py-10 text-center opacity-60 uppercase text-sm">
+						{t("projects.no_results")}
+					</div>
 				) : (
 					<div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-						{filteredProjects.map((project) => {
-							const lang = i18n.language as "en" | "fr";
-							const displayProject = {
-								...project,
-								title: project.translations?.[lang]?.title || project.title,
-								description:
-									project.translations?.[lang]?.description ||
-									project.description,
-							};
-							return <ProjectCard key={project.id} project={displayProject} />;
-						})}
+						{filteredProjects.map((project) => (
+							<ProjectCard key={project.id} project={project} />
+						))}
 					</div>
 				)}
 			</section>
 
 			<section className="border-2 border-white border-dashed p-8 text-center mt-12">
 				<p className="text-lg opacity-60 italic">
-					More projects are being indexed in the database...
+					{t("projects.more_indexing")}
 				</p>
 				<a
-					href="https://github.com"
+					href="https://github.com/Forestierr"
 					target="_blank"
 					rel="noopener noreferrer"
 					className="inline-block mt-4 terminal-link uppercase font-bold"
 				>
-					View all on GitHub
+					{t("projects.view_all_github")}
 				</a>
 			</section>
 		</div>

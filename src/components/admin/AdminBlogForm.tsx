@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { calculateReadTime, slugify } from "../../utils/blog";
 import TerminalPrompt from "../TerminalPrompt";
 
 interface AdminBlogFormProps {
@@ -99,11 +100,12 @@ const AdminBlogForm: React.FC<AdminBlogFormProps> = ({
 						value={blog.title}
 						required
 						onChange={(e) => {
-							const slug = e.target.value
-								.toLowerCase()
-								.replace(/ /g, "-")
-								.replace(/[^\w-]/g, "");
-							setBlog({ ...blog, title: e.target.value, slug });
+							const nextTitle = e.target.value;
+							setBlog({
+								...blog,
+								title: nextTitle,
+								slug: editingId ? blog.slug : slugify(nextTitle),
+							});
 						}}
 						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
 					/>
@@ -175,7 +177,13 @@ const AdminBlogForm: React.FC<AdminBlogFormProps> = ({
 						id="blog-content-fr"
 						value={blog.content}
 						required
-						onChange={(e) => setBlog({ ...blog, content: e.target.value })}
+						onChange={(e) =>
+							setBlog({
+								...blog,
+								content: e.target.value,
+								readTime: calculateReadTime(e.target.value),
+							})
+						}
 						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono h-64"
 					/>
 				</div>
@@ -196,6 +204,81 @@ const AdminBlogForm: React.FC<AdminBlogFormProps> = ({
 							})
 						}
 						className="w-full bg-black border border-white/20 p-2 outline-none focus:border-white font-mono h-64 text-gray-400 focus:text-white"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="blog-slug"
+						className="block text-xs uppercase font-bold"
+					>
+						Slug:
+					</label>
+					<input
+						id="blog-slug"
+						type="text"
+						value={blog.slug}
+						onChange={(e) => setBlog({ ...blog, slug: e.target.value })}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="blog-tags"
+						className="block text-xs uppercase font-bold"
+					>
+						Tags (comma-separated, e.g. Embedded, Dev, Product):
+					</label>
+					<input
+						id="blog-tags"
+						type="text"
+						value={blog.tags || ""}
+						onChange={(e) => setBlog({ ...blog, tags: e.target.value })}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="blog-project-id"
+						className="block text-xs uppercase font-bold"
+					>
+						Project ID:
+					</label>
+					<input
+						id="blog-project-id"
+						type="text"
+						value={blog.projectId || ""}
+						onChange={(e) => setBlog({ ...blog, projectId: e.target.value })}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="blog-repo"
+						className="block text-xs uppercase font-bold"
+					>
+						Repo URL:
+					</label>
+					<input
+						id="blog-repo"
+						type="text"
+						value={blog.repo || ""}
+						onChange={(e) => setBlog({ ...blog, repo: e.target.value })}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="md:col-span-2 space-y-2">
+					<label
+						htmlFor="blog-live-url"
+						className="block text-xs uppercase font-bold"
+					>
+						Live URL:
+					</label>
+					<input
+						id="blog-live-url"
+						type="text"
+						value={blog.liveUrl || ""}
+						onChange={(e) => setBlog({ ...blog, liveUrl: e.target.value })}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
 					/>
 				</div>
 				<div className="space-y-2">

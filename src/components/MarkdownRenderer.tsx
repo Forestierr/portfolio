@@ -1,15 +1,21 @@
+import { Check, Copy, ExternalLink } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
 import type { Components } from "react-markdown";
 import ReactMarkdown from "react-markdown";
+import { Link } from "react-router-dom";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
 import c from "react-syntax-highlighter/dist/esm/languages/prism/c";
 import cpp from "react-syntax-highlighter/dist/esm/languages/prism/cpp";
 import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
+import markdown from "react-syntax-highlighter/dist/esm/languages/prism/markdown";
 import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
+import rust from "react-syntax-highlighter/dist/esm/languages/prism/rust";
+import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
 import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
 import vhdl from "react-syntax-highlighter/dist/esm/languages/prism/vhdl";
+import yaml from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import remarkGfm from "remark-gfm";
 
@@ -17,11 +23,13 @@ SyntaxHighlighter.registerLanguage("c", c);
 SyntaxHighlighter.registerLanguage("cpp", cpp);
 SyntaxHighlighter.registerLanguage("python", python);
 SyntaxHighlighter.registerLanguage("typescript", typescript);
+SyntaxHighlighter.registerLanguage("tsx", tsx);
+SyntaxHighlighter.registerLanguage("rust", rust);
+SyntaxHighlighter.registerLanguage("markdown", markdown);
+SyntaxHighlighter.registerLanguage("yaml", yaml);
 SyntaxHighlighter.registerLanguage("bash", bash);
 SyntaxHighlighter.registerLanguage("json", json);
 SyntaxHighlighter.registerLanguage("vhdl", vhdl);
-
-import { Check, Copy, ExternalLink } from "lucide-react";
 
 interface MarkdownRendererProps {
 	content: string;
@@ -84,11 +92,11 @@ const CodeBlock = ({
 
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
 	const components: Components = {
-		// Headings
+		// Headings (render h1 inside Markdown as h2 to avoid duplicate <h1> on pages)
 		h1: ({ children }) => (
-			<h1 className="text-4xl mt-12 mb-6 uppercase tracking-tighter font-black">
+			<h2 className="text-3xl mt-10 mb-5 uppercase tracking-tighter font-black">
 				{children}
-			</h1>
+			</h2>
 		),
 		h2: ({ children }) => (
 			<h2 className="text-2xl mt-8 mb-4 uppercase tracking-tighter font-black">
@@ -106,18 +114,26 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
 			<p className="mb-4 leading-relaxed text-lg opacity-90">{children}</p>
 		),
 
-		// Links — open in new tab with external icon
-		a: ({ href, children }) => (
-			<a
-				href={href}
-				target="_blank"
-				rel="noopener noreferrer"
-				className="terminal-link inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-80"
-			>
-				{children}
-				<ExternalLink size={12} className="inline shrink-0" />
-			</a>
-		),
+		// Links — internal routes use React Router; external links open in a new tab
+		a: ({ href, children }) =>
+			href?.startsWith("/") ? (
+				<Link
+					to={href}
+					className="terminal-link underline underline-offset-4 hover:opacity-80"
+				>
+					{children}
+				</Link>
+			) : (
+				<a
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="terminal-link inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-80"
+				>
+					{children}
+					<ExternalLink size={12} className="inline shrink-0" />
+				</a>
+			),
 
 		// Bold & italic
 		strong: ({ children }) => (
@@ -207,6 +223,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
 			<img
 				src={src}
 				alt={alt}
+				loading="lazy"
 				className="max-w-full my-6 border border-white/20"
 			/>
 		),

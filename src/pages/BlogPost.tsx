@@ -1,4 +1,12 @@
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import {
+	ArrowLeft,
+	Calendar,
+	Clock,
+	ExternalLink,
+	FolderGit2,
+	GitBranch as Github,
+	Tag,
+} from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useParams } from "react-router-dom";
@@ -7,6 +15,7 @@ import SEO from "../components/SEO";
 import TerminalPrompt from "../components/TerminalPrompt";
 import { useFetch } from "../hooks/useFetch";
 import type { BlogPost as BlogPostType } from "../types";
+import { calculateReadTime, getLocalizedLang } from "../utils/blog";
 
 const BlogPost: React.FC = () => {
 	const { t, i18n } = useTranslation();
@@ -25,10 +34,13 @@ const BlogPost: React.FC = () => {
 		return <Navigate to="/blog" replace />;
 	}
 
-	const lang = i18n.language as "en" | "fr";
+	const lang = getLocalizedLang(i18n.language);
 	const title = post.translations?.[lang]?.title || post.title;
 	const summary = post.translations?.[lang]?.summary || post.summary;
 	const content = post.translations?.[lang]?.content || post.content;
+	const tags = post.translations?.[lang]?.tags || post.tags || [];
+	const readTime = content ? calculateReadTime(content) : post.readTime;
+	const hasRelatedLinks = !!(post.projectId || post.repo || post.liveUrl);
 
 	return (
 		<div className="space-y-8 pb-20">
@@ -46,8 +58,8 @@ const BlogPost: React.FC = () => {
 				</TerminalPrompt>
 
 				<div className="mt-8 pl-0 sm:pl-4 md:pl-8">
-					<header className="mb-8 md:mb-12 border-b-2 border-white/20 pb-8">
-						<h1 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 leading-tight">
+					<header className="mb-8 md:mb-12 border-b-2 border-white/20 pb-8 space-y-4">
+						<h1 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tighter mb-4 leading-tight">
 							{title}
 						</h1>
 
@@ -56,9 +68,55 @@ const BlogPost: React.FC = () => {
 								<Calendar size={16} /> {post.date}
 							</div>
 							<div className="flex items-center gap-2">
-								<Clock size={16} /> {post.readTime}
+								<Clock size={16} /> {readTime}
 							</div>
 						</div>
+
+						{tags.length > 0 && (
+							<div className="flex flex-wrap gap-2">
+								{tags.map((tag) => (
+									<span
+										key={tag}
+										className="text-xs border border-current px-2 py-0.5 flex items-center gap-1 uppercase"
+									>
+										<Tag size={10} /> {tag}
+									</span>
+								))}
+							</div>
+						)}
+
+						{hasRelatedLinks && (
+							<div className="flex flex-wrap gap-4 pt-2">
+								{post.projectId && (
+									<Link
+										to={`/projects/${post.projectId}`}
+										className="terminal-link inline-flex items-center gap-2 uppercase text-sm font-bold"
+									>
+										<FolderGit2 size={16} /> [ {t("blog.related_project")} ]
+									</Link>
+								)}
+								{post.repo && (
+									<a
+										href={post.repo}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="terminal-link inline-flex items-center gap-2 uppercase text-sm font-bold"
+									>
+										<Github size={16} /> [ {t("blog.source_code")} ]
+									</a>
+								)}
+								{post.liveUrl && (
+									<a
+										href={post.liveUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="terminal-link inline-flex items-center gap-2 uppercase text-sm font-bold"
+									>
+										<ExternalLink size={16} /> [ {t("blog.live_site")} ]
+									</a>
+								)}
+							</div>
+						)}
 					</header>
 
 					<MarkdownRenderer content={content} />

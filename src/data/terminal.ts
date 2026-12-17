@@ -42,7 +42,7 @@ export const VFS: Record<string, FileSystemNode> = {
 						size: "84B",
 						date: "Jun 01 23:45",
 						content:
-							"Email: contact me via the interface\nGitHub: github.com/RobinForestier",
+							"Email: contact me via the interface\nGitHub: github.com/Forestierr",
 					},
 				},
 			},
@@ -69,6 +69,38 @@ export const VFS: Record<string, FileSystemNode> = {
 				date: "Jun 01 22:00",
 				content:
 					"Project: Portfolio V2\nDescription: This current monochrome site.\nStatus: ACTIVE",
+			},
+			slope: {
+				type: "file",
+				permissions: "-rwxr-xr-x",
+				size: "1.8M",
+				date: "Dec 15 10:00",
+				content:
+					"Project: Slope\nDescription: Open-source ski telemetry sensor (ESP32-C3 + IMU 416 Hz, BLE, Flutter).\nRepo: github.com/Forestierr/slope\nStatus: ACTIVE",
+			},
+			magic_sand: {
+				type: "file",
+				permissions: "-rwxr-xr-x",
+				size: "2.4M",
+				date: "Dec 10 14:20",
+				content:
+					"Project: Magic Sand v2\nDescription: Cross-platform Rust rewrite of the AR topographic sandbox with Kinect & WebGL2 projector.\nRepo: github.com/Forestierr/magic-sand\nStatus: ACTIVE",
+			},
+			mk4: {
+				type: "file",
+				permissions: "-rwxr-xr-x",
+				size: "640K",
+				date: "Aug 20 09:30",
+				content:
+					"Project: mk4\nDescription: VS Code extension combining Markdown portability with Typst PDF typography.\nRepo: github.com/Forestierr/mk4\nStatus: PUBLISHED",
+			},
+			podium: {
+				type: "file",
+				permissions: "-rwxr-xr-x",
+				size: "3.1M",
+				date: "Jun 18 18:00",
+				content:
+					"Project: Podium\nDescription: Real-time gymnastics scoring platform (Next.js + Convex + Docker Swarm).\nLive: podium.rob1forest.com\nStatus: DEPLOYED",
 			},
 		},
 	},

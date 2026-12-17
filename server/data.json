@@ -1,185 +1,414 @@
 {
 	"projects": [
 		{
-			"id": "tpi-knx",
-			"title": "TPI: Contrôle de Lumière KNX",
-			"description": "Travail de fin d'apprentissage. Système de contrôle d'éclairage KNX avec automatisation par détection de présence et interface web pour la gestion des horaires.",
-			"tags": ["KNX", "Domotique", "Web", "Automatisation"],
-			"link": "#",
-			"date": "2023-06",
+			"id": "slope",
+			"title": "Slope — Capteur de ski télémétrique",
+			"description": "Capteur de mouvement open source (ESP32-C3 + IMU 416 Hz + baromètre BMP390) qui se clipse sur la chaussure de ski pour analyser angle de carre 3D, carving vs dérapage et coaching mobile BLE.",
+			"content": "## Vue d'ensemble\n\n**Slope** est un capteur télémétrique open source conçu pour analyser la technique de ski alpin à partir d'un simple boîtier fixé sur le collier de la chaussure, sans semelle de pression fragile.\n\n## Architecture technique\n\n- **Embarqué (C++17 / PlatformIO)** : Seeed Studio XIAO ESP32-C3 (et support nRF52840) couplé à un IMU 6 axes `GY-LSM6DS3` cadencé à **416 Hz** et un baromètre `BMP390` à 25 Hz pour la détection automatique des remontées.\n- **DSP temps réel** : filtres Butterworth ordre 2 (passe-bas 30 Hz pour la décimation à 104 Hz, passe-bande 50–190 Hz RMS pour séparer *carving* et dérapage) et stockage tampon LittleFS protégé par **CRC-16/CCITT-FALSE**.\n- **Calibration & Géométrie 3D** : alignement automatique capteur-chaussure par gravité et PCA sur la vitesse angulaire, sans magnétomètre (insensible aux fixations et télésièges), puis calcul de l'angle de carre exact par rapport à la trace GPS `.fit` / `.gpx`.\n- **Mobile & Terrain** : application Flutter + PWA Web Bluetooth, transfert fiable `FlashDump` en fragments BLE de 134 octets et mise à jour OTA dual-slot avec rollback matériel.",
+			"image": "https://raw.githubusercontent.com/Forestierr/slope/main/docs/assets/branding/slope-hero-boot.jpg",
+			"tags": ["ESP32", "Systèmes Embarqués", "BLE", "Flutter", "DSP"],
+			"link": "",
+			"repo": "https://github.com/Forestierr/slope",
+			"blogSlug": "slope-capteur-ski-esp32-imu-416hz",
+			"date": "2026-12",
 			"translations": {
 				"en": {
-					"title": "Final Project: KNX Light Control",
-					"description": "Final apprenticeship project. KNX lighting control system with presence detection automation and a web interface for schedule management."
+					"title": "Slope — Open-Source Ski Telemetry Sensor",
+					"description": "Open-source motion sensor (ESP32-C3 + 416 Hz IMU + BMP390 barometer) clipped onto a ski boot to compute 3D edge angle, carving vs skidding telemetry, and BLE mobile coaching.",
+					"tags": ["ESP32", "Embedded Systems", "BLE", "Flutter", "DSP"],
+					"content": "## Overview\n\n**Slope** is an open-source ski telemetry sensor designed to measure alpine skiing technique from a single module clipped onto the boot strap—without fragile pressure insoles.\n\n## Technical Architecture\n\n- **Embedded Firmware (C++17 / PlatformIO)**: Seeed Studio XIAO ESP32-C3 (with nRF52840 target support) paired with a `GY-LSM6DS3` 6-axis IMU sampled at **416 Hz** and a 25 Hz `BMP390` barometer for automatic chairlift auto-pause.\n- **Real-Time DSP**: 2nd-order Butterworth filters (30 Hz low-pass before 104 Hz decimation, 50–190 Hz band-pass RMS to distinguish carving from skidding) and LittleFS page logging protected by **CRC-16/CCITT-FALSE**.\n- **3D Geometry & Auto-Calibration**: magnetometer-free 6-DoF pipeline (immune to metal ski buckles and lifts) using gravity alignment, angular-velocity PCA, and GPS `.fit` / `.gpx` slope-normal projection.\n- **Mobile & Field Resilience**: Flutter app and Web Bluetooth PWA with 134-byte `FlashDump` BLE recovery and dual-slot SHA-256 OTA updates."
 				}
 			}
 		},
 		{
-			"id": "light-trainer",
-			"title": "Light Trainer",
-			"description": "Système de lumière d'entraînement conçu pour améliorer les réflexes et la réactivité des sportifs.",
-			"tags": ["Électronique", "Systèmes Embarqués", "Sport"],
-			"link": "#",
-			"date": "2024-02",
+			"id": "magic-sand",
+			"title": "Magic Sand v2",
+			"description": "Réécriture moderne et multiplateforme en Rust du bac à sable topographique en réalité augmentée (Kinect Xbox 360 + vidéoprojecteur WebGL2 à 60 FPS, pions ArUco).",
+			"content": "## Vue d'ensemble\n\n**Magic Sand v2** réécrit en Rust le célèbre bac à sable en réalité augmentée afin qu'une enseignante puisse simplement brancher une **Kinect Xbox 360** et un vidéoprojecteur sur macOS, Linux ou Windows et animer ses séances de géographie en classe.\n\n## Architecture en crates Rust\n\n- **`crates/kinect-freenect`** : bindings FFI sûrs (RAII `Drop` + `Result`) autour de `libfreenect` et `libusb-1.0`, avec gestion des modèles 1414 et 1473 en mode `FREENECT_DEPTH_REGISTERED` (640×480 aligné RGB).\n- **`crates/sand-core`** : filtrage spatio-temporel anti-trous, calibration 3D→2D, simulateur de bac virtuel sans matériel, détection pure Rust de pions **ArUco (`DICT_4X4_50`)** sans OpenCV et simulation hydrologique.\n- **`crates/magic-sand-app`** : application desktop bi-fenêtre — tableau de bord enseignant compact et fenêtre projecteur plein écran **WebGL2 à 60 FPS** (courbes de niveau, coupe topographique 2D A→B en direct et thème *Monde Vivant*).",
+			"image": "https://raw.githubusercontent.com/Forestierr/magic-sand/main/assets/branding/cover.jpg",
+			"tags": [
+				"Rust",
+				"Kinect",
+				"Réalité Augmentée",
+				"WebGL2",
+				"Vision par ordinateur"
+			],
+			"link": "",
+			"repo": "https://github.com/Forestierr/magic-sand",
+			"blogSlug": "magic-sand-rust-kinect-projecteur",
+			"date": "2026-12",
 			"translations": {
 				"en": {
-					"title": "Light Trainer",
-					"description": "Training light system designed to improve athletes' reflexes and reaction times."
+					"title": "Magic Sand v2",
+					"description": "Modern cross-platform Rust rewrite of the augmented-reality topographic sandbox using an Xbox 360 Kinect, 60 FPS WebGL2 projection, and pure-Rust ArUco markers.",
+					"tags": [
+						"Rust",
+						"Kinect",
+						"Augmented Reality",
+						"WebGL2",
+						"Computer Vision"
+					],
+					"content": "## Overview\n\n**Magic Sand v2** is a ground-up Rust rewrite of the augmented-reality topographic sandbox, engineered so teachers can plug in an **Xbox 360 Kinect** and a projector on macOS, Linux, or Windows and run interactive geography lessons in minutes.\n\n## Rust Workspace Architecture\n\n- **`crates/kinect-freenect`**: safe RAII FFI bindings around `libfreenect` and `libusb-1.0`, supporting both 1414 and 1473 Kinect revisions in `FREENECT_DEPTH_REGISTERED` (640×480 RGB-aligned depth).\n- **`crates/sand-core`**: hardware-independent spatial/temporal hole filling, 3D-to-2D calibration, virtual sandbox simulator, water simulation, and pure-Rust **ArUco (`DICT_4X4_50`)** marker tracking without OpenCV.\n- **`crates/magic-sand-app`**: dual-window desktop app featuring a teacher control panel and a dedicated fullscreen **60 FPS WebGL2** projector canvas with contour lines, live 2D cross-section profiling, and the *Living World* theme."
+				}
+			}
+		},
+		{
+			"id": "bibliotheque",
+			"title": "Livres en Classe",
+			"description": "Application web et PWA en production (Flask + Docker) pour aider les enseignants à gérer leur bibliothèque de classe : scan ISBN, suivi des prêts et supports imprimables en FR/EN/DE.",
+			"content": "## Vue d'ensemble\n\nNé d'un premier outil desktop empaqueté avec PyInstaller, **Livres en Classe** (`Bibliotheque-Flask`) est aujourd'hui une application web complète en production sur [livresenclasse.com](https://livresenclasse.com) pour les enseignants d'école primaire et maternelle.\n\n## Fonctionnalités & Stack\n\n- **Scan ISBN via smartphone** : interrogation en cascade de la **BnF**, **Google Books** et **Open Library** pour récupérer instantanément titre, auteur, éditeur et couverture.\n- **Suivi pédagogique & Printables** : gestion des prêts/retours en trois secondes, statistiques de lecture et génération d'étiquettes de bacs et planches de codes-barres imprimables.\n- **Infrastructure** : backend Python **Flask**, conteneurisation **Docker**, reverse-proxy Nginx/Cloudflare et internationalisation complète **FR / EN / DE**.",
+			"image": "https://raw.githubusercontent.com/Forestierr/Bibliotheque-Flask/main/project/static/image/store/play_store/1_dashboard_desktop.png",
+			"tags": ["Flask", "Python", "Docker", "Web", "Éducation"],
+			"link": "https://livresenclasse.com",
+			"repo": "https://github.com/Forestierr/Bibliotheque-Flask",
+			"blogSlug": "du-neuf-pour-livres-en-classe",
+			"date": "2026-10",
+			"translations": {
+				"en": {
+					"title": "Livres en Classe (Classroom Library)",
+					"description": "Production Flask & Docker web/PWA platform helping teachers manage classroom libraries with camera ISBN scanning, loan tracking, printable labels, and FR/EN/DE support.",
+					"tags": ["Flask", "Python", "Docker", "Web", "Education"],
+					"content": "## Overview\n\nInitially built as a PyInstaller desktop utility, **Livres en Classe** (`Bibliotheque-Flask`) is now a production web and PWA platform running at [livresenclasse.com](https://livresenclasse.com) for primary school teachers.\n\n## Key Capabilities & Stack\n\n- **Mobile ISBN Camera Scanning**: automatic lookup fallbacks across the **BnF (French National Library)**, **Google Books**, and **Open Library** for instant titles, authors, and covers.\n- **Classroom Workflows**: three-second check-in/check-out flows, reading analytics, and customizable printable bin labels and barcode sheets.\n- **Infrastructure**: Python **Flask** backend, **Docker** deployment behind Nginx/Cloudflare, and full **FR / EN / DE** localization."
+				}
+			}
+		},
+		{
+			"id": "mk4",
+			"title": "mk4",
+			"description": "Extension VS Code publiée sur le Marketplace combinant la portabilité du Markdown standard avec le moteur typographique vectoriel de Typst via des annotations légères.",
+			"content": "## Vue d'ensemble\n\n**mk4** (*Markdown, mais en mieux*) est une extension VS Code écrite en TypeScript qui permet de rédiger des rapports d'ingénierie et documents scientifiques en Markdown standard tout en produisant des PDF de qualité éditoriale grâce à **Typst**.\n\n## Fonctionnalités clés\n\n- **Annotations sémantiques (`:clé valeur`)** : dimensionnement et légendes d'images, blocs d'alerte typés (`:type warning`), en-têtes de fichiers et surlignage de lignes sur les blocs de code, métadonnées documentaires.\n- **Aperçu vectoriel instantané** : compilation à la volée via le binaire **Typst CLI** embarqué dans l'extension, mise à jour incrémentale SVG et synchronisation bidirectionnelle du défilement.\n- **Confort d'édition IDE** : autocomplétion contextuelle des annotations, infobulles au survol, CodeLens, thèmes personnalisables (`.typ`) et export direct PDF ou `.typ`.",
+			"image": "https://raw.githubusercontent.com/Forestierr/mk4/master/resources/images/mk4-preview.png",
+			"tags": ["TypeScript", "VS Code", "Markdown", "Typst", "Outillage"],
+			"link": "https://marketplace.visualstudio.com/items?itemName=rob1forest.mk4",
+			"repo": "https://github.com/Forestierr/mk4",
+			"blogSlug": "mk4-markdown-typst-extension-vscode",
+			"date": "2026-08",
+			"translations": {
+				"en": {
+					"title": "mk4",
+					"description": "Published VS Code extension combining portable standard Markdown with Typst's high-speed vector typesetting engine through lightweight annotations.",
+					"tags": ["TypeScript", "VS Code", "Markdown", "Typst", "Dev Tooling"],
+					"content": "## Overview\n\n**mk4** (*Markdown but a little bit better!*) is a TypeScript VS Code extension designed for writing engineering reports and technical documentation in plain Markdown while compiling publication-grade PDFs via **Typst**.\n\n## Key Capabilities\n\n- **Lightweight `:key value` Annotations**: figure sizing and captions, typed callouts, code block filenames and line highlighting, and document metadata without intrusive HTML.\n- **Instant Vector Preview**: compiles via a bundled **Typst CLI** binary into incremental SVG panels with bidirectional scroll synchronization.\n- **IDE Integration**: smart annotation autocomplete, hover docs, CodeLens, custom `.typ` themes, and one-click `.pdf` / `.typ` export."
 				}
 			}
 		},
 		{
 			"id": "podium",
 			"title": "Podium",
-			"description": "Application de notation et de suivi des scores spécialement conçue pour les compétitions d'agrès.",
-			"tags": ["Développement Logiciel", "Application", "Sport"],
-			"link": "#",
-			"date": "2024-04",
+			"description": "Plateforme temps réel de notation et suivi en direct pour les compétitions de gymnastique aux agrès (FSG / GymVaud), développée avec Next.js 15, Convex et Docker Swarm.",
+			"content": "## Vue d'ensemble\n\nDéveloppée dans le cadre de notre formation à l'**HEIG-VD**, **Podium** digitalise la gestion des compétitions de gymnastique aux agrès selon les règlements **FSG** et **GymVaud** afin de remplacer les feuilles papier.\n\n## Architecture & Qualité\n\n- **Frontend & Temps réel** : **Next.js 15**, React 19, Tailwind CSS et backend réactif **Convex** synchronisant instantanément les saisies des juges, les rotations (`turnus`) et les classements spectateurs.\n- **Fiabilité terrain** : authentification par codes d'accès OTP pour les jurys, présence temps réel (`@convex-dev/presence`), cache local **Dexie** (IndexedDB) et génération PDF (`jsPDF`).\n- **Tests & Production** : tests d'intégration **Vitest**, tests bout en bout **Cypress** et déploiement haute disponibilité sous **Docker Swarm + Traefik v3.5**.",
+			"tags": ["Next.js", "Convex", "TypeScript", "Docker", "Sport"],
+			"link": "https://podium.rob1forest.com",
+			"repo": "https://github.com/Forestierr/podium",
+			"blogSlug": "podium-coulisses-techniques-nextjs-convex",
+			"date": "2026-06",
 			"translations": {
 				"en": {
 					"title": "Podium",
-					"description": "Scoring and tracking application specially designed for gymnastics competitions."
-				}
-			}
-		},
-		{
-			"id": "love-box",
-			"title": "Love Box",
-			"description": "Boîte connectée permettant d'envoyer et de recevoir des dessins et des photos pour garder le contact avec ses proches.",
-			"tags": ["IoT", "Hardware", "Systèmes Embarqués"],
-			"link": "#",
-			"date": "2023-11",
-			"translations": {
-				"en": {
-					"title": "Love Box",
-					"description": "Connected box allowing users to send and receive drawings and photos to keep in touch with loved ones."
-				}
-			}
-		},
-		{
-			"id": "bibliotheque",
-			"title": "Bibliothèque",
-			"description": "Application de gestion de bibliothèque simplifiée, pensée pour aider les professeurs d'école à gérer leurs livres.",
-			"tags": ["Web", "Application", "Éducation"],
-			"link": "#",
-			"date": "2023-09",
-			"translations": {
-				"en": {
-					"title": "Library App",
-					"description": "Simplified library management application, designed to help school teachers manage their books."
+					"description": "Real-time scoring and live leaderboard platform for gymnastics competitions (FSG / GymVaud), built with Next.js 15, Convex, Vitest/Cypress, and Docker Swarm.",
+					"tags": ["Next.js", "Convex", "TypeScript", "Docker", "Sports"],
+					"content": "## Overview\n\nBuilt during our engineering studies at **HEIG-VD**, **Podium** digitizes gymnastics competition scoring in compliance with **FSG** and **GymVaud** rules—replacing manual paper sheets with live synchronization.\n\n## Architecture & Reliability\n\n- **Real-Time Stack**: **Next.js 15**, React 19, Tailwind CSS, and **Convex** reactive queries updating judge panels, apparatus rotations (`turnus`), and public leaderboards instantaneously.\n- **Competition Readiness**: OTP judge access codes, live presence tracking (`@convex-dev/presence`), **Dexie** IndexedDB caching, and automated **jsPDF** result sheets.\n- **Testing & Deployment**: **Vitest** backend logic tests, **Cypress** E2E suites, and zero-downtime **Docker Swarm + Traefik v3.5** replicas."
 				}
 			}
 		},
 		{
 			"id": "genius-square-solver",
 			"title": "Genius-Square Solver",
-			"description": "Algorithme de résolution pour le jeu de réflexion Genius-Square, capable de trouver toutes les combinaisons possibles.",
-			"tags": ["Algorithmique", "C/C++", "Logique"],
-			"link": "#",
-			"date": "2024-01",
+			"description": "Solveur interactif en Python pour le jeu de réflexion Genius Square combinant interface Pygame, backtracking multi-niveaux (Starter à Wizard) et programmation linéaire (PuLP).",
+			"content": "## Vue d'ensemble\n\n**Genius-Square Solver** modélise le casse-tête *Genius Square* sur grille 6×6 avec placement des 7 bloqueurs et résolution automatique des 9 polyominos.\n\n## Approches algorithmiques\n\n- **Backtracking avec contraintes de difficulté** : prise en charge des 5 niveaux officiels (*Starter*, *Junior*, *Expert*, *Master*, *Wizard*) interdisant l'adjacence orthogonale de certaines pièces.\n- **Programmation linéaire en nombres entiers (`PuLP`)** : formulation alternative du pavage exact sous forme de contraintes binaires.\n- **Interface interactive (`Pygame`)** : placement des obstacles au clic et visualisation directe des solutions.",
+			"image": "https://raw.githubusercontent.com/Forestierr/Genius-square/main/doc/img/genius_square_solver.gif",
+			"tags": ["Python", "Pygame", "PuLP", "Algorithmique"],
+			"link": "",
+			"repo": "https://github.com/Forestierr/Genius-square",
+			"date": "2025-07",
 			"translations": {
 				"en": {
 					"title": "Genius-Square Solver",
-					"description": "Solving algorithm for the Genius-Square puzzle game, capable of finding all possible combinations."
+					"description": "Interactive Python solver for the Genius Square puzzle combining a Pygame board UI, multi-difficulty backtracking (Starter to Wizard), and PuLP linear programming.",
+					"tags": ["Python", "Pygame", "PuLP", "Algorithms"],
+					"content": "## Overview\n\n**Genius-Square Solver** models the 6×6 *Genius Square* polyomino puzzle, letting players place the 7 blockers and compute valid placements for all 9 pieces.\n\n## Solving Strategies\n\n- **Difficulty-Aware Backtracking**: enforces all 5 official rule tiers (*Starter*, *Junior*, *Expert*, *Master*, *Wizard*) where designated pieces cannot touch orthogonally.\n- **Integer Linear Programming (`PuLP`)**: models exact grid coverage as binary placement constraints.\n- **Interactive Board (`Pygame`)**: click-to-place blockers with instant visual solution playback."
 				}
 			}
 		},
 		{
 			"id": "portfolio",
 			"title": "Portfolio V2",
-			"description": "Mon site web personnel au style terminal. Développé pour mettre en valeur mes compétences en informatique et en systèmes embarqués.",
-			"tags": ["React", "TypeScript", "Web"],
-			"link": "#",
-			"date": "2024-05",
+			"description": "Site web personnel au style terminal monochrome (React, TypeScript, Express, Tailwind, Docker) incluant un émulateur shell interactif, un back-office bilingue et un flux RSS/Sitemap.",
+			"content": "## Vue d'ensemble\n\nConçu comme un terminal UNIX noir et blanc épuré, **Portfolio V2** rassemble mes projets, mes articles techniques et un véritable shell interactif dans le navigateur.\n\n## Stack technique\n\n- **Frontend** : React 19, TypeScript, Vite, Tailwind CSS, `react-i18next` (FR/EN) et `react-markdown` avec coloration syntaxique.\n- **Terminal interactif (`/terminal`)** : système de fichiers virtuel, historique, auto-complétion `[TAB]` et commandes embarquées (`dmesg`, `i2cdetect`, `htop`, `camera.sh`).\n- **Backend & Déploiement** : serveur **Node.js / Express** servant l'API JSON, `/sitemap.xml`, `/rss.xml`, `/robots.txt` et le dashboard d'administration avec traduction DeepL, empaqueté sous **Docker**.",
+			"tags": ["React", "TypeScript", "Express", "Docker", "Web"],
+			"link": "https://rob1forest.com",
+			"repo": "https://github.com/Forestierr/portfolio",
+			"date": "2026-08",
 			"translations": {
 				"en": {
 					"title": "Portfolio V2",
-					"description": "My personal terminal-style website. Developed to showcase my IT and embedded systems skills."
+					"description": "Monochrome terminal-style personal website (React, TypeScript, Express, Tailwind, Docker) featuring an interactive browser shell, bilingual CMS, and RSS/Sitemap feeds.",
+					"tags": ["React", "TypeScript", "Express", "Docker", "Web"],
+					"content": "## Overview\n\nDesigned as a crisp black-and-white UNIX terminal, **Portfolio V2** showcases my engineering projects, technical deep-dive articles, and an interactive browser shell.\n\n## Tech Stack\n\n- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS, `react-i18next` (FR/EN), and syntax-highlighted `react-markdown`.\n- **Interactive Terminal (`/terminal`)**: virtual filesystem, command history, `[TAB]` autocomplete, and hardware easter eggs (`dmesg`, `i2cdetect`, `htop`, `camera.sh`).\n- **Backend & Deployment**: **Node.js / Express** server exposing the JSON API, `/sitemap.xml`, `/rss.xml`, `/robots.txt`, and an admin dashboard with DeepL integration, containerized with **Docker**."
+				}
+			}
+		},
+		{
+			"id": "light-trainer",
+			"title": "Light Trainer",
+			"description": "Plots lumineux sans fil (XIAO ESP32-C3, réseau maillé ESP-NOW 2.4 GHz, télémètre laser ToF VL53L0X et PCB KiCad) pour l'entraînement des réflexes sportifs.",
+			"content": "## Vue d'ensemble\n\n**Light Trainer** est un système modulaire de plots lumineux réactifs permettant de travailler temps de réaction, vitesse de déplacement et prise d'information cognitive.\n\n## Matériel & Firmware (V3)\n\n- **Communication zéro latence** : réseau maillé auto-organisé en **ESP-NOW (2.4 GHz)** sur **Seeed Studio XIAO ESP32-C3**, sans routeur Wi-Fi externe.\n- **Détection sans contact** : télémètre laser **ToF VL53L0X** cadencé à 50 Hz et anneau de 7 LEDs **WS2812B** 360°.\n- **Autonomie & Électronique** : PCB conçu sous **KiCad**, batterie LiPo 3.7 V avec recharge USB-C, coupure d'alimentation commutée et *Deep Sleep* (~10 µA).",
+			"tags": [
+				"ESP32",
+				"ESP-NOW",
+				"Électronique",
+				"Systèmes Embarqués",
+				"Sport"
+			],
+			"link": "",
+			"repo": "https://github.com/Forestierr/Light_trainer",
+			"blogSlug": "light-trainer-sport",
+			"date": "2024-02",
+			"translations": {
+				"en": {
+					"title": "Light Trainer",
+					"description": "Wireless reactive training pods (XIAO ESP32-C3, 2.4 GHz ESP-NOW mesh, VL53L0X laser ToF sensor, and custom KiCad PCB) built to train athletic reflexes.",
+					"tags": [
+						"ESP32",
+						"ESP-NOW",
+						"Electronics",
+						"Embedded Systems",
+						"Sports"
+					],
+					"content": "## Overview\n\n**Light Trainer** is a modular set of wireless reactive light pods designed to improve reaction time, agility, and cognitive responsiveness in sports training.\n\n## Hardware & Firmware (V3)\n\n- **Low-Latency Mesh**: self-organizing **ESP-NOW (2.4 GHz)** communication on **Seeed Studio XIAO ESP32-C3** without requiring a Wi-Fi router.\n- **Contactless Sensing**: 50 Hz **VL53L0X** Time-of-Flight laser ranging paired with a 360° ring of 7 **WS2812B** RGB LEDs.\n- **Power & PCB**: custom **KiCad** board powered by a USB-C rechargeable 3.7 V LiPo cell with switched rail cutoff and ~10 µA deep sleep."
+				}
+			}
+		},
+		{
+			"id": "love-box",
+			"title": "Love Box",
+			"description": "Boîte connectée IoT permettant d'envoyer et de recevoir des dessins et photos à distance sur écran embarqué avec alerte mécanique/visuelle.",
+			"content": "## Vue d'ensemble\n\nLa **Love Box** est un objet connecté personnel conçu pour matérialiser un message ou un dessin envoyé à distance.\n\n## Conception\n\n- **Microcontrôleur Wi-Fi** : récupération périodique des messages et rendu sur écran embarqué.\n- **Électronique & Alimentation** : gestion de l'affichage et de l'indicateur d'alerte à l'arrivée d'un nouveau dessin.\n- **Interface d'envoi** : passerelle web permettant de téléverser photos et croquis depuis un smartphone.",
+			"tags": ["IoT", "Matériel", "Systèmes Embarqués"],
+			"link": "",
+			"blogSlug": "creation-de-la-love-box",
+			"date": "2023-11",
+			"translations": {
+				"en": {
+					"title": "Love Box",
+					"description": "Connected IoT box built to receive remote drawings and photos on an embedded screen with a physical/visual notification indicator.",
+					"tags": ["IoT", "Hardware", "Embedded Systems"],
+					"content": "## Overview\n\nThe **Love Box** is a personal connected object built to turn remote sketches and photos into a tangible physical surprise.\n\n## Design\n\n- **Wi-Fi Microcontroller**: polls for incoming payloads and drives the embedded display.\n- **Electronics & Power**: custom wiring for display control and visual/mechanical new-message alert.\n- **Web Relay**: lightweight backend allowing drawings and photos to be pushed directly from a smartphone."
+				}
+			}
+		},
+		{
+			"id": "tpi-knx",
+			"title": "TPI: Contrôle de Lumière KNX",
+			"description": "Travail Pratique Individuel de fin d'apprentissage (CFC Électronicien) : automatisation d'éclairage sur bus KNX avec détection de présence par caméra OpenCV et interface web Flask.",
+			"content": "## Vue d'ensemble\n\nRéalisé comme Travail Pratique Individuel (TPI) de fin d'apprentissage, ce projet relie un bus industriel **KNX** à une interface web **Flask** et à un module de vision **OpenCV**.\n\n## Points techniques\n\n- **Bus de terrain KNX** : pilotage et lecture d'état en temps réel des circuits d'éclairage.\n- **Vision par ordinateur (Python / OpenCV)** : détection de présence par caméra pour automatiser l'allumage et réduire la consommation.\n- **Interface Web (Flask)** : planification horaire et contrôle manuel centralisé.",
+			"tags": ["KNX", "Python", "OpenCV", "Domotique", "Web"],
+			"link": "",
+			"repo": "https://github.com/Forestierr/TPI-Controle-lumieres-knx",
+			"blogSlug": "tpi-controle-lumiere-knx",
+			"date": "2023-06",
+			"translations": {
+				"en": {
+					"title": "Final Project: KNX Light Control",
+					"description": "Final electronics apprenticeship project (TPI): KNX fieldbus lighting automation combining OpenCV camera presence detection with a Flask scheduling web interface.",
+					"tags": ["KNX", "Python", "OpenCV", "Home Automation", "Web"],
+					"content": "## Overview\n\nCompleted as my final electronics apprenticeship project (TPI), this system bridges an industrial **KNX** building bus with a **Flask** web dashboard and an **OpenCV** presence detector.\n\n## Technical Highlights\n\n- **KNX Fieldbus Integration**: real-time state monitoring and switching of lighting groups.\n- **Computer Vision (Python / OpenCV)**: camera-based presence detection to automate lighting and save energy.\n- **Web Scheduling (Flask)**: intuitive schedule management and manual override interface."
 				}
 			}
 		}
 	],
 	"blogPosts": [
 		{
-			"id": "tpi-knx",
-			"slug": "tpi-controle-lumiere-knx",
-			"title": "Mon TPI : Contrôle de lumière KNX et Automatisation",
-			"summary": "Retour sur mon travail de fin d'apprentissage (TPI) alliant domotique KNX, détection de présence et interface web.",
-			"content": "# Mon TPI : Contrôle de lumière KNX et Automatisation\n\nMon Travail Pratique Individuel (TPI) de fin d'apprentissage a été un projet complet et passionnant, regroupant tout ce que j'avais appris en électronique et en informatique.\n\n## Le concept\nLe but était de concevoir un système de contrôle d'éclairage intelligent. L'idée principale était de combiner la robustesse du standard **KNX** (très utilisé dans la domotique et l'industrie) avec des fonctionnalités d'automatisation modernes.\n\n## Les fonctionnalités clés\n1. **Interface Web (Horaire)** : Une interface web permettant de programmer des horaires d'allumage et d'extinction.\n2. **Contrôleur KNX** : Le cœur du système qui gère la communication matérielle.\n3. **Détection de personne** : L'automatisation des lumières via des capteurs de présence pour optimiser la consommation énergétique.\n\n## Défis techniques\nL'un des plus grands défis a été de faire communiquer l'interface web haut niveau avec le bus de terrain KNX en temps réel, tout en gérant la logique des capteurs de détection. Cela m'a permis de travailler sur toute la chaîne, du matériel (hardware) jusqu'au logiciel (software).\n\n*Des photos et schémas du projet arriveront prochainement...*",
-			"date": "2023-06-15",
-			"readTime": "5 min",
+			"id": "slope-2026",
+			"slug": "slope-capteur-ski-esp32-imu-416hz",
+			"title": "Concevoir un capteur de ski télémétrique open source (ESP32-C3 + IMU 416 Hz)",
+			"summary": "Retour d'architecture sur Slope : échantillonnage IMU à 416 Hz pour séparer carving et dérapage, auto-calibration 6-DoF sans magnétomètre, angle de carre 3D et rapatriement BLE sans perte.",
+			"content": "Dans le ski alpin, dès qu'on cherche à progresser objectivement, on se heurte vite au même mur : une montre GPS mesure la vitesse et le dénivelé, mais ne sait rien de la qualité du virage. Est-ce que mes skis mordent sur la carre ou est-ce que je dérape ? Quel est mon angle de carre réel par rapport à la pente, et ma symétrie gauche/droite ?\n\nLes solutions commerciales comme *Carv* reposent souvent sur des semelles instrumentées coûteuses et fragiles au froid. Avec [**Slope**](/projects/slope), j'ai voulu concevoir un capteur **open source**, clipsé directement sur le strap supérieur de la chaussure, capable de mesurer cette télémétrie avec **un seul IMU 6 axes par pied**.\n\n![Capteur Slope monté sur le strap d'une chaussure de ski](https://raw.githubusercontent.com/Forestierr/slope/main/docs/assets/branding/slope-hero-boot.jpg)\n\n## Le problème : mesurer la neige sans dérive ni fragilité\n\nTransporter de l'électronique sur une piste à $-10\\,^{\\circ}\\text{C}$ impose des contraintes très différentes d'un banc de laboratoire :\n- **Aucune contrainte de pose** : un skieur ne va pas aligner un boîtier au rapporteur sur sa chaussure avant chaque session.\n- **Environnement magnétique hostile** : les boucles métalliques des chaussures, les carres en acier, les fixations et les pylônes de télésièges faussent complètement un magnétomètre (9-DoF).\n- **Coupures et froid** : le Bluetooth peut décrocher avec le téléphone dans la poche intérieure, et la batterie ne doit pas se vider sur le télésiège.\n\n## Architecture matérielle et pipeline temps réel\n\nLe prototype P1 repose sur un **Seeed Studio XIAO ESP32-C3** relié en I²C à un IMU **GY-LSM6DS3** et un baromètre **Bosch BMP390** (dans un boîtier PA12 surmoulé silicone, avec évent ePTFE pour la pression).\n\n```text\n  [ GY-LSM6DS3 @ 416 Hz ] ──(I2C)──┐\n                                   ├──▶ [ XIAO ESP32-C3 : DSP C++17 ] ──▶ [ LittleFS 256B + CRC-16 ]\n  [ Bosch BMP390 @ 25 Hz ] ──(I2C)─┘            │\n                                                ▼ (BLE 5.0 / FlashDump 134 o)\n                                   [ App Flutter / PWA + .fit/.gpx ]\n```\n\nPourquoi échantillonner à **416 Hz** alors que le corps humain bouge à quelques hertz ? Parce que la signature physique qui distingue un **virage coupé (*carving*)** d'un **dérapage (*skidding*)** se situe dans les vibrations haute fréquence du ski sur la neige, entre **50 Hz et 190 Hz**. D'après le théorème de Nyquist, il faut échantillonner au-dessus de $380\\text{ Hz}$ pour capturer cette bande sans repliement spectral.\n\nEn parallèle, le firmware calcule l'énergie RMS dans la bande $50\\text{–}190\\text{ Hz}$ à $416\\text{ Hz}$ avant de décimer proprement le flux inertiel à **104 Hz** (via un filtre passe-bas Butterworth $30\\text{ Hz}$) pour le streaming BLE et l'enregistrement Flash :\n\n```cpp\n// Extrait de firmware/include/slope_dsp.h (zéro allocation dynamique)\nconstexpr BiquadCoeffs kButterLp30HzAt416 = {\n    0.038529266f, 0.077058532f, 0.038529266f, -1.373126852f, 0.527243917f\n};\nconstexpr BiquadCoeffs kButterHp50HzAt416 = {\n    0.581994825f, -1.163989650f, 0.581994825f, -0.980878941f, 0.347100359f\n};\n\nclass BiquadFilter {\npublic:\n    constexpr explicit BiquadFilter(const BiquadCoeffs& c)\n        : c_(c), z1_(0.0f), z2_(0.0f) {}\n\n    inline float step(float x) {\n        const float y = c_.b0 * x + z1_;\n        z1_ = c_.b1 * x - c_.a1 * y + z2_;\n        z2_ = c_.b2 * x - c_.a2 * y;\n        return y;\n    }\nprivate:\n    BiquadCoeffs c_;\n    float z1_, z2_;\n};\n```\n\n## Les difficultés techniques résolues\n\n### 1. Auto-calibration 6-DoF et angle de carre 3D réel\nSans magnétomètre, comment orienter le capteur par rapport au ski ?\n1. À l'arrêt au départ de la piste, la gravité donne directement l'axe vertical de la chaussure.\n2. En virage, l'analyse en composantes principales (PCA) sur la vitesse angulaire $\\vec{\\omega}$ identifie l'axe de roulis du ski, et un invariant cinématique de virage incliné lève l'ambiguïté de $180^{\\circ}$.\n3. L'angle d'inclinaison brut ne suffit pas sur une piste raide : il faut le projeter par rapport à la **normale locale de la piste**, reconstruite hors-ligne en croisant la trace `.slp` avec le fichier `.fit` ou `.gpx` de la montre GPS.\n\n### 2. Rapatriement BLE sans perte et autonomie par grand froid\nEn ski, le smartphone reste au chaud dans la veste et le lien BLE peut couper à tout moment. Le capteur écrit donc en continu dans **LittleFS** par pages de **256 octets** protégées par **CRC-16/CCITT-FALSE**. Si la connexion reprend en bas de piste, un protocole `FlashDump` transfère les pages manquantes par paquets binaires de **134 octets**.\n\nCôté énergie, le baromètre BMP390 surveille la montée en télésiège et l'immobilité : au bout de 30 secondes sans mouvement significatif (`kAutoPauseTimeoutMs`), l'enregistrement passe en pause automatique, puis l'ESP32 bascule en *Deep Sleep* avec réveil matériel sur interruption (`INT1` Wake-on-Motion du LSM6DS3). Enfin, une table de partition 4 Mo dual-OTA avec vérification SHA-256 permet de flasher de nouveaux firmwares directement depuis l'application Flutter en BLE sans risquer de briquer le capteur sur le terrain.\n\n## Résultat et suite du projet\n\nLe dépôt [Forestierr/slope](https://github.com/Forestierr/slope) regroupe aujourd'hui le firmware C++17 multi-cibles (`xiao_esp32c3` et `xiao_ble_sense` nRF52840), un jumeau numérique Python pour valider les algorithmes avant la neige, une application mobile Flutter et une PWA Dark Telemetry. La prochaine étape : qualifier les runs étalons sur neige avec la paire `SLOPE-L` / `SLOPE-R` synchronisée sous les 5 ms et itérer vers un PCB custom V2 sur nRF52840.",
+			"tags": ["Embedded"],
+			"projectId": "slope",
+			"repo": "https://github.com/Forestierr/slope",
+			"date": "2026-12-15",
+			"isDraft": false,
 			"translations": {
 				"en": {
-					"title": "Final Project: KNX Light Control & Automation",
-					"summary": "A look back at my final apprenticeship project combining KNX home automation, presence detection, and a web interface.",
-					"content": "# Final Project: KNX Light Control & Automation\n\nMy final apprenticeship project was a complete and exciting endeavor, bringing together everything I had learned in electronics and computer science.\n\n## The Concept\nThe goal was to design a smart lighting control system. The main idea was to combine the robustness of the **KNX** standard (widely used in home automation and industry) with modern automation features.\n\n## Key Features\n1. **Web Interface (Scheduling)**: A web interface allowing users to schedule turn-on and turn-off times.\n2. **KNX Controller**: The core of the system managing hardware communication.\n3. **Presence Detection**: Automating lights via presence sensors to optimize energy consumption.\n\n## Technical Challenges\nOne of the biggest challenges was making the high-level web interface communicate with the KNX fieldbus in real-time, while managing the logic of the detection sensors. This allowed me to work on the entire chain, from hardware to software.\n\n*Photos and schematics of the project will arrive soon...*"
+					"title": "Designing an Open-Source Ski Telemetry Sensor (ESP32-C3 + 416 Hz IMU)",
+					"summary": "Architecture deep dive into Slope: 416 Hz IMU sampling to distinguish carving from skidding, magnetometer-free 6-DoF auto-calibration, 3D edge angle, and lossless BLE flash recovery.",
+					"content": "In alpine skiing, anyone trying to improve objectively hits the same wall quickly: a GPS watch tracks speed and vertical drop, but knows nothing about turn quality. Are my edges actually carving or skidding? What is my true 3D edge angle relative to the slope, and how symmetrical are my left and right turns?\n\nCommercial systems such as *Carv* rely on instrumented insoles that are expensive and fragile in freezing conditions. With [**Slope**](/projects/slope), I wanted to build an **open-source** sensor clipped directly onto the upper boot power strap, extracting that telemetry from **a single 6-axis IMU per boot**.\n\n![Slope sensor mounted on a ski boot strap](https://raw.githubusercontent.com/Forestierr/slope/main/docs/assets/branding/slope-hero-boot.jpg)\n\n## The Problem: Capturing Snow Telemetry Without Drift or Fragility\n\nPutting embedded electronics on a ski slope at $-10\\,^{\\circ}\\text{C}$ brings constraints very different from a lab bench:\n- **Zero mounting constraints**: a skier should never have to align a sensor with a protractor before clipping in.\n- **Hostile magnetic environment**: metal boot buckles, steel ski edges, bindings, and chairlift towers distort magnetometers (9-DoF) beyond usability.\n- **Dropouts and cold**: BLE links drop when the phone sits inside an insulated jacket, and batteries must not drain while riding the chairlift.\n\n## Hardware Architecture and Real-Time DSP Pipeline\n\nThe P1 prototype pairs a **Seeed Studio XIAO ESP32-C3** over I²C with a **GY-LSM6DS3** 6-axis IMU and a **Bosch BMP390** barometer inside a PA12 + RTV-2 silicone housing with an ePTFE pressure vent.\n\n```text\n  [ GY-LSM6DS3 @ 416 Hz ] ──(I2C)──┐\n                                   ├──▶ [ XIAO ESP32-C3 : C++17 DSP ] ──▶ [ LittleFS 256B + CRC-16 ]\n  [ Bosch BMP390 @ 25 Hz ] ──(I2C)─┘            │\n                                                ▼ (BLE 5.0 / 134B FlashDump)\n                                   [ Flutter App / PWA + .fit/.gpx ]\n```\n\nWhy sample at **416 Hz** when human motion happens below a few hertz? Because the physical signature separating a clean **carved turn** from a **skidded turn** lives in high-frequency snow-chatter vibrations between **50 Hz and 190 Hz**. By Nyquist, capturing that band without aliasing requires sampling well above $380\\text{ Hz}$.\n\nIn firmware, the 416 Hz stream feeds a zero-allocation 2nd-order Butterworth band-pass RMS energy estimator ($50\\text{–}190\\text{ Hz}$) in parallel with a $30\\text{ Hz}$ low-pass anti-aliasing filter before decimating to **104 Hz** for BLE streaming and flash logging:\n\n```cpp\n// Excerpt from firmware/include/slope_dsp.h (zero dynamic allocation)\nconstexpr BiquadCoeffs kButterLp30HzAt416 = {\n    0.038529266f, 0.077058532f, 0.038529266f, -1.373126852f, 0.527243917f\n};\nconstexpr BiquadCoeffs kButterHp50HzAt416 = {\n    0.581994825f, -1.163989650f, 0.581994825f, -0.980878941f, 0.347100359f\n};\n\nclass BiquadFilter {\npublic:\n    constexpr explicit BiquadFilter(const BiquadCoeffs& c)\n        : c_(c), z1_(0.0f), z2_(0.0f) {}\n\n    inline float step(float x) {\n        const float y = c_.b0 * x + z1_;\n        z1_ = c_.b1 * x - c_.a1 * y + z2_;\n        z2_ = c_.b2 * x - c_.a2 * y;\n        return y;\n    }\nprivate:\n    BiquadCoeffs c_;\n    float z1_, z2_;\n};\n```\n\n## Key Engineering Challenges Solved\n\n### 1. Magnetometer-Free 6-DoF Auto-Calibration & 3D Edge Angle\nWithout a magnetometer, how do you align the sensor frame to the ski?\n1. While standing still at the top of a run, gravity establishes the boot's vertical axis.\n2. During turns, Principal Component Analysis (PCA) on angular velocity $\\vec{\\omega}$ isolates the ski's roll axis, and a banked-turn kinematic invariant resolves the $180^{\\circ}$ sign ambiguity.\n3. Raw roll angle alone is misleading on steep pitches: true edge angle is computed by projecting onto the **local slope normal** reconstructed offline by fusing `.slp` logs with a GPS watch `.fit` or `.gpx` track.\n\n### 2. Lossless BLE Recovery & Cold-Weather Power Management\nWhen the phone drops out on a run, the sensor continuously logs 256-byte pages to **LittleFS**, each sealed with **CRC-16/CCITT-FALSE**. Once reconnected at the lift, a `FlashDump` GATT protocol transfers missing pages in 134-byte binary chunks without gaps.\n\nTo preserve battery life, the BMP390 barometer and filtered IMU thresholds detect chairlifts and standstill: after 30 seconds (`kAutoPauseTimeoutMs`) recording auto-pauses, then the ESP32 enters *Deep Sleep* with hardware **Wake-on-Motion** (`LSM6DS3 INT1`). A dual-slot 4 MB partition table with SHA-256 verification and hardware rollback also enables safe BLE-only OTA firmware updates straight from the Flutter app.\n\n## Outcome & Next Steps\n\nThe [Forestierr/slope](https://github.com/Forestierr/slope) repository now includes multi-target C++17 firmware (`xiao_esp32c3` and `xiao_ble_sense`), a Python 3D skier digital twin with unit tests, a Flutter mobile app, and a dark-telemetry PWA. Next up: field calibration runs with synchronized `SLOPE-L` / `SLOPE-R` pairs (< 5 ms skew) and a custom nRF52840 V2 PCB.",
+					"tags": ["Embedded"]
 				}
-			}
+			},
+			"readTime": "5 min"
 		},
 		{
-			"id": "love-box",
-			"slug": "creation-de-la-love-box",
-			"title": "Création de la Love Box (IoT)",
-			"summary": "Comment j'ai conçu une boîte connectée pour transmettre des photos et des dessins à distance.",
-			"content": "# Création de la Love Box\n\nDans un monde où les messages instantanés sont devenus banals, j'ai voulu créer un objet tangible et émotionnel : la **Love Box**.\n\n## Qu'est-ce que c'est ?\nIl s'agit d'une petite boîte connectée (IoT) qui permet de recevoir des images, des dessins ou des petits messages. Quand un nouveau message arrive, un indicateur visuel (ou mécanique) prévient la personne. En ouvrant la boîte, elle découvre le dessin sur un écran.\n\n## Conception Embarquée\nCe projet mêle plusieurs compétences :\n- **Microcontrôleur** : Pour gérer la connexion Wi-Fi et l'écran.\n- **Électronique** : Conception du circuit d'alimentation et gestion de l'écran.\n- **Backend / API** : Un système pour envoyer les images depuis un smartphone vers la boîte.\n\nC'est un excellent exemple de la façon dont les systèmes embarqués peuvent être utilisés pour créer des objets poétiques et connectés.",
-			"date": "2023-11-10",
-			"readTime": "4 min",
+			"id": "magic-sand-2026",
+			"slug": "magic-sand-rust-kinect-projecteur",
+			"title": "Réécrire Magic-Sand en Rust : piloter une Kinect et un projecteur en temps réel",
+			"summary": "Comment j'ai réécrit le bac à sable topographique en réalité augmentée en Rust avec libfreenect, détection ArUco sans OpenCV et rendu projecteur WebGL2 à 60 FPS pour les écoles.",
+			"content": "Un bac à sable en réalité augmentée fascine immédiatement petits et grands : on creuse une vallée à la main, et le vidéoprojecteur dessine instantanément des lacs bleus ; on érige une montagne, et les courbes de niveau s'animent en temps réel. Mais le projet historique *Magic-Sand* (C++ / openFrameworks) accusait son âge : compilation fragile, dépendances complexes sous macOS Apple Silicon, et impossible à installer simplement dans une école primaire.\n\nAvec [**Magic Sand v2**](/projects/magic-sand), j'ai entrepris une réécriture complète en **Rust** avec un objectif très concret : permettre à une enseignante sans compétences techniques de brancher une **Kinect Xbox 360** et un vidéoprojecteur, de double-cliquer sur l'application, et d'animer sa classe en toute autonomie.\n\n![Magic Sand v2 utilisé en classe sur un bac à sable réel](https://raw.githubusercontent.com/Forestierr/magic-sand/main/assets/branding/cover.jpg)\n\n## Choix d'architecture : séparer matériel, calcul et projection\n\nPour garder un code maintenable sur macOS, Linux et Windows, le workspace Cargo est découpé en trois briques nettes :\n\n```text\n  [ Kinect Xbox 360 (1414/1473) ]\n         │  USB 2.0 Isochrone (640x480 @ 30 FPS)\n         ▼\n  [ crates/kinect-freenect ]  ── Wrapper FFI sûr (libfreenect + libusb-1.0, RAII)\n         │\n         ▼  Depth (mm aligné RGB) + RgbFrame\n  [ crates/sand-core ]        ── Filtrage anti-trous, calibration 3D->2D, ArUco 4x4, Eau\n         │\n         ├──▶ [ Fenêtre 1 : Tableau de bord Enseignant ]\n         └──▶ [ Fenêtre 2 : Projecteur WebGL2 plein écran @ 60 FPS ]\n```\n\nPourquoi **Rust** plutôt que de rafistoler l'ancien code C++ ?\n- **Un seul pilote utilisateur sur 3 OS** : `libfreenect` couplé à `libusb-1.0` évite les pilotes propriétaires instables tout en gérant les modèles Kinect 1414 et 1473 (avec bascule automatique sur caméra seule si le moteur d'inclinaison n'est pas exposé).\n- **Fiabilité mémoire sur les flux temps réel** : isoler le code `unsafe` FFI dans `kinect-freenect` permet d'offrir une API purement sûre (`Result`, `Drop` RAII) au reste de l'application.\n\n```rust\n// Extrait de crates/kinect-freenect/src/lib.rs\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum DepthFormat {\n    /// Profondeur en millimètres, alignée pixel-à-pixel sur la caméra RGB.\n    RegisteredMm,\n    /// Profondeur en millimètres non alignée sur l'image RGB.\n    UnregisteredMm,\n    /// Valeurs brutes de disparité sur 11 bits (0..2047).\n    Raw11Bit,\n}\n\nimpl Default for KinectConfig {\n    fn default() -> Self {\n        Self {\n            depth_format: DepthFormat::RegisteredMm,\n            enable_motor: true, // Repli auto caméra seule sur modèle 1473\n            verbose: false,\n        }\n    }\n}\n```\n\n## Les difficultés techniques résolues\n\n### 1. Détection de pions tangibles ArUco sans OpenCV\nPour enrichir les séances de géographie, les élèves peuvent poser de vrais cubes imprimés en 3D ou en papier sur le sable (pions **ArUco `DICT_4X4_50`**) pour faire apparaître des villes, des barrages ou des volcans. Embarquer OpenCV uniquement pour lire des marqueurs $4\\times 4$ aurait alourdi considérablement les binaires macOS et Windows. J'ai donc implémenté le pipeline complet de seuillage, extraction de quadrilatères et décodage `DICT_4X4_50` directement en Rust pur dans `sand-core`.\n\n### 2. Rendu fluide à 60 FPS et expérience « zéro friction » en classe\nLa Kinect livre des trames de profondeur bruitées à 30 FPS (avec des trous sur les ombres infrarouges ou les mains). `sand-core` applique un lissage spatio-temporel et comble les pixels invalides avant d'envoyer la carte d'altitude vers le canvas **WebGL2 à 60 FPS**, qui calcule les courbes de niveau, l'ombrage 3D, les écoulements d'eau, une coupe topographique 2D en direct (`A → B`) et même le mode *Monde Vivant* (routes en lacets, trains de vallée, alerte inondation).\n\nDès qu'un deuxième écran est détecté, la fenêtre projecteur s'ouvre automatiquement en plein écran sur le vidéoprojecteur, tandis que l'installateur une ligne (`install.sh`) empaquette `libfreenect` et `libusb` dans le bundle pour éviter tout blocage système sur Mac.\n\n## Résultat\n\nLe projet [Forestierr/magic-sand](https://github.com/Forestierr/magic-sand) dispose aujourd'hui de releases autonomes pour macOS, Linux et Windows, d'un simulateur de bac virtuel pour développer sans Kinect branchée, ainsi que d'un guide enseignant et d'une planche de pions ArUco prêts à imprimer. Une belle démonstration qu'un stack bas-niveau moderne en Rust peut aussi rimer avec simplicité d'usage en salle de classe.",
+			"tags": ["Embedded", "Dev"],
+			"projectId": "magic-sand",
+			"repo": "https://github.com/Forestierr/magic-sand",
+			"date": "2026-12-10",
+			"isDraft": false,
 			"translations": {
 				"en": {
-					"title": "Creating the Love Box (IoT)",
-					"summary": "How I designed a connected box to transmit photos and drawings remotely.",
-					"content": "# Creating the Love Box\n\nIn a world where instant messages have become mundane, I wanted to create a tangible and emotional object: the **Love Box**.\n\n## What is it?\nIt's a small connected box (IoT) that allows receiving images, drawings, or short messages. When a new message arrives, a visual (or mechanical) indicator alerts the person. Upon opening the box, they discover the drawing on a screen.\n\n## Embedded Design\nThis project combines several skills:\n- **Microcontroller**: To manage the Wi-Fi connection and the screen.\n- **Electronics**: Power circuit design and screen management.\n- **Backend / API**: A system to send images from a smartphone to the box.\n\nIt's an excellent example of how embedded systems can be used to create poetic and connected objects."
+					"title": "Rewriting Magic-Sand in Rust: Driving a Kinect and Projector in Real Time",
+					"summary": "How I rewrote the augmented-reality topographic sandbox in Rust with safe libfreenect FFI bindings, pure-Rust ArUco tracking, and a 60 FPS WebGL2 classroom projector.",
+					"content": "An augmented-reality sandbox has an immediate wow factor: dig a valley with your hands and blue water fills in; pile up a mountain and contour lines animate in real time. Yet the original C++/openFrameworks *Magic-Sand* project had become hard to compile and deploy—especially on Apple Silicon Macs or school laptops without developer tools.\n\nWith [**Magic Sand v2**](/projects/magic-sand), I rewrote the entire system in **Rust** with one clear goal: let a primary school teacher plug in an **Xbox 360 Kinect** and a projector, double-click the app, and run hands-on geography lessons effortlessly.\n\n![Magic Sand v2 running on a classroom sandbox](https://raw.githubusercontent.com/Forestierr/magic-sand/main/assets/branding/cover.jpg)\n\n## Workspace Architecture: Separating Hardware, Core Logic, and Projection\n\nTo stay maintainable across macOS, Linux, and Windows, the Cargo workspace splits cleanly into three layers:\n\n```text\n  [ Xbox 360 Kinect (1414/1473) ]\n         │  USB 2.0 Isochronous (640x480 @ 30 FPS)\n         ▼\n  [ crates/kinect-freenect ]  ── Safe FFI wrapper (libfreenect + libusb-1.0, RAII)\n         │\n         ▼  Registered Depth (mm) + RgbFrame\n  [ crates/sand-core ]        ── Hole-filling filters, 3D->2D calibration, ArUco, Water\n         │\n         ├──▶ [ Window 1: Teacher Control Dashboard ]\n         └──▶ [ Window 2: Fullscreen 60 FPS WebGL2 Projector ]\n```\n\nWhy **Rust** instead of patching the legacy C++ codebase?\n- **One userspace driver across all 3 OSes**: `libfreenect` on top of `libusb-1.0` supports both 1414 and 1473 Kinect hardware (gracefully falling back to camera-only when the tilt motor isn't exposed).\n- **Safe FFI boundaries**: isolating all `unsafe` C bindings inside `kinect-freenect` gives the rest of the codebase ergonomic `Result` error handling and deterministic RAII cleanup via `Drop`.\n\n```rust\n// Excerpt from crates/kinect-freenect/src/lib.rs\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum DepthFormat {\n    /// Depth in millimeters, pixel-aligned with the RGB camera.\n    RegisteredMm,\n    /// Depth in millimeters without RGB alignment.\n    UnregisteredMm,\n    /// Raw 11-bit disparity values (0..2047).\n    Raw11Bit,\n}\n\nimpl Default for KinectConfig {\n    fn default() -> Self {\n        Self {\n            depth_format: DepthFormat::RegisteredMm,\n            enable_motor: true, // Auto-fallback to camera-only on 1473 models\n            verbose: false,\n        }\n    }\n}\n```\n\n## Key Engineering Challenges Solved\n\n### 1. Pure-Rust ArUco (`DICT_4X4_50`) Tracking Without OpenCV\nTo make lessons interactive, students can place physical cubes marked with **ArUco `DICT_4X4_50`** tags onto the sand to spawn villages, dams, or volcanoes. Pulling OpenCV into cross-platform builds solely to decode 4×4 fiducials would have bloated macOS and Windows packaging. Instead, I implemented adaptive thresholding, quad extraction, and dictionary decoding directly in pure Rust inside `sand-core`.\n\n### 2. Smooth 60 FPS Projection & Zero-Friction Classroom UX\nRaw 30 FPS Kinect depth maps suffer from temporal flicker and infrared shadows around hands. `sand-core` applies spatio-temporal smoothing and hole-filling before uploading height textures to a **60 FPS WebGL2** projector canvas featuring contour lines, shaded relief, a live 2D cross-section (`A → B` profile), water physics, and the *Living World* theme (switchback mountain roads, valley trains, and flood alerts).\n\nWhen a second display is detected, the projector window automatically opens fullscreen on it, while the one-line installer bundles `libfreenect` and `libusb` so teachers never hit macOS security roadblocks.\n\n## Outcome\n\n[Forestierr/magic-sand](https://github.com/Forestierr/magic-sand) now ships self-contained releases for macOS, Linux, and Windows, complete with a virtual sandbox mode for hardware-free testing, a printable teacher guide, and an A4 ArUco token sheet—proving that low-level Rust systems code can power an approachable classroom tool.",
+					"tags": ["Embedded", "Dev"]
 				}
-			}
+			},
+			"readTime": "4 min"
 		},
 		{
-			"id": "light-trainer",
-			"slug": "light-trainer-sport",
-			"title": "Light Trainer : L'électronique au service du sport",
-			"summary": "Développement d'un système de lumières réactives pour améliorer les réflexes des sportifs.",
-			"content": "# Light Trainer\n\nLe **Light Trainer** est un projet pensé pour les sportifs, visant à améliorer leur temps de réaction et leur agilité.\n\n## Le principe\nLe système est composé de plusieurs \"plots\" lumineux disposés autour du sportif. Lorsqu'une lumière s'allume, l'athlète doit l'éteindre le plus rapidement possible en passant sa main ou son pied à proximité (grâce à un capteur).\n\n## Aspect Technique\n- **Communication sans fil** : Les différents plots doivent communiquer entre eux ou avec un maître avec une latence minimale.\n- **Capteurs de proximité** : Pour détecter l'action de l'athlète sans contact physique violent.\n\nVoici un exemple simplifié du code d'interruption pour détecter la main du sportif sur un plot :\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nCe projet m'a permis d'approfondir la conception de systèmes embarqués distribués et temps réel.",
-			"date": "2024-02-05",
-			"readTime": "6 min",
+			"id": "1792312506758",
+			"slug": "du-neuf-pour-livres-en-classe",
+			"title": "Du neuf pour Livres en classe !",
+			"summary": "Scan plus rapide, nouveaux outils imprimables pour la classe et support multilingue : tour d'horizon des dernières améliorations de Livres en classe pour simplifier la vie des enseignants.",
+			"content": "Petit mot aujourd'hui pour partager les dernières évolutions arrivées sur **[Livres en classe](https://livresenclasse.com)**.\nPour rappel, le projet est né d'une idée toute simple : aider les enseignantes et enseignants à gérer leur bibliothèque de classe facilement, sans prise de tête, sans classeur papier poussiéreux ni logiciel digne des années 90.\nCes dernières semaines, j'ai pris le temps de peaufiner pas mal de détails du quotidien pour rendre l'expérience encore plus fluide, intuitive et agréable à utiliser au milieu de l'effervescence de la classe.\n\n---\n\n### Quoi de neuf sous le capot ?\n\n- **Une reconnaissance de livres plus rapide et fiable**  \n  Quand vous scannez un code-barres avec votre smartphone ou votre tablette, la détection des titres, auteurs et couvertures est maintenant quasi instantanée grâce à l'intégration de nouvelles bases de données complémentaires.\n- **Des supports imprimables personnalisables**  \n  Parce que la gestion d'un coin lecture passe aussi par le monde réel, vous pouvez désormais générer en quelques clics des étiquettes de bacs thématiques, des fiches de suivi et des planches de codes-barres prêtes à imprimer et plastifier.\n- **Une ouverture à l'international (FR / EN / DE)**  \n  L'application parle désormais plusieurs langues ! Elle est disponible en français, anglais et allemand, ce qui la rend idéale pour les classes bilingues, immersives ou les collègues enseignant dans d'autres régions.\n- **Une interface pensée pour le terrain**  \n  Navigation encore plus rapide sur mobile, contrastes améliorés et gestes simplifiés pour que les élèves (en autonomie) ou vous-même puissiez enregistrer un emprunt ou un retour en trois secondes chrono.\n\n---\n\n### Donner le goût de lire, tout simplement\n\nAu-delà des fonctionnalités, l'objectif reste exactement le même depuis le premier jour : vous faire gagner un temps précieux sur la logistique pour que vous puissiez vous concentrer sur l'essentiel — transmettre le plaisir de lire et créer un coin bibliothèque vivant et accueillant.\nCurieux de voir ce que ça donne ? Venez tester ces nouveautés directement sur **[livresenclasse.com](https://livresenclasse.com)**. \nComme toujours, vos suggestions et retours d'expérience sont précieux pour continuer à faire grandir le projet !\n\nBonne lecture à toutes et tous dans vos classes !",
+			"tags": ["Product"],
+			"projectId": "bibliotheque",
+			"repo": "https://github.com/Forestierr/Bibliotheque-Flask",
+			"liveUrl": "https://livresenclasse.com",
+			"date": "2026-10-18",
+			"isDraft": false,
 			"translations": {
 				"en": {
-					"title": "Light Trainer: Electronics for Sports",
-					"summary": "Development of a reactive light system to improve athletes' reflexes.",
-					"content": "# Light Trainer\n\nThe **Light Trainer** is a project designed for athletes, aiming to improve their reaction time and agility.\n\n## The Concept\nThe system consists of several luminous \"pods\" arranged around the athlete. When a light turns on, the athlete must turn it off as quickly as possible by passing their hand or foot nearby (thanks to a sensor).\n\n## Technical Aspect\n- **Wireless Communication**: The different pods must communicate with each other or with a master with minimal latency.\n- **Proximity Sensors**: To detect the athlete's action without violent physical contact.\n\nHere is a simplified example of the interrupt code to detect the athlete's hand on a pod:\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nThis project allowed me to deepen my knowledge of distributed and real-time embedded systems design."
+					"title": "What's new in Livres en classe!",
+					"summary": "Faster scanning, enhanced classroom printables, and multilingual support: a quick look at the latest updates to Livres en classe, designed to make teachers' lives easier.",
+					"content": "Just a quick update today to share the latest improvements that landed on **[Livres en classe](https://livresenclasse.com)**.\nAs a reminder, the project was born from a simple mission: help teachers manage their classroom libraries effortlessly, without messy paper binders or clunky software from the 90s.\nOver the past few weeks, I took some time to polish many everyday details to make the whole experience smoother, faster, and even more enjoyable to use during a busy school day.\n\n---\n\n### What's new?\n\n- **Faster, more reliable book scanning**  \n  When scanning an ISBN barcode from your phone or tablet, book covers and metadata pop up almost instantly, thanks to better search fallbacks across multiple book databases.\n- **Customizable classroom printables**  \n  Because organizing a reading corner also happens in the physical world, you can now generate ready-to-print book bin labels, student reading logs, and barcode sheets tailored to your classroom setup.\n- **Now multilingual (FR / EN / DE)**  \n  The app is branching out! It is now fully available in French, English, and German—making it a great fit for bilingual schools, immersion programs, and educators everywhere.\n- **Built for real-world classroom use**  \n  Smoother mobile navigation, clearer visual cues, and streamlined actions so that students (on their own) or teachers can check a book in or out in three seconds flat.\n\n---\n\n### Fostering a love of reading\n\nBeyond the new features, the heart of the project remains unchanged: saving teachers valuable time on paperwork so they can focus on what truly matters—sparking curiosity and inspiring kids to read.\nCurious to try it out? Come take a look at **[livresenclasse.com](https://livresenclasse.com)**.\nAs always, your feedback and ideas are what shape the future of the app, so feel free to reach out!\n\nHappy reading to you and your students!",
+					"tags": ["Product"]
 				}
-			}
+			},
+			"readTime": "2 min"
+		},
+		{
+			"id": "mk4-2026",
+			"slug": "mk4-markdown-typst-extension-vscode",
+			"title": "Pourquoi j'ai créé mk4 : marier Markdown et Typst dans une extension VS Code",
+			"summary": "Retour sur la conception de mk4 : garder des fichiers .md 100 % portables tout en exploitant la qualité typographique vectorielle de Typst grâce à des annotations légères.",
+			"content": "Quand on rédige un rapport d'ingénierie ou une documentation technique, on finit toujours devant le même dilemme :\n- **Markdown** est rapide, lisible, versionnable dans Git et compatible partout, mais ses exports PDF ressemblent vite à une page web imprimée à la va-vite (aucun vrai contrôle des figures, légendes, appels de notes ou mise en page).\n- **Typst** offre une qualité typographique vectorielle exceptionnelle et une vitesse de compilation bluffante, mais impose d'écrire dans une syntaxe programmable spécifique, perdant la simplicité et la portabilité d'un `.md`.\n\nJ'ai donc créé [**mk4**](/projects/mk4) (*Markdown but a little bit better!*), une extension **VS Code** qui réunit le meilleur des deux mondes sans casser la portabilité de vos fichiers Markdown.\n\n![Aperçu interactif de MK4 dans VS Code](https://raw.githubusercontent.com/Forestierr/mk4/master/resources/images/mk4-preview.png)\n\n## Le principe : du Markdown standard enrichi par annotations\n\nL'idée directrice de `mk4` est simple : un fichier `.md` doit rester **100 % lisible** dans GitHub, Obsidian ou n'importe quel éditeur, tout en permettant à Typst d'exprimer sa puissance via des annotations légères de la forme `:clé valeur` placées sous un élément.\n\n```text\n  [ Fichier .md portable ]\n           │\n           ├──▶ Parseur MK4 (métadonnées & annotations `:clé valeur`)\n           │\n           ▼\n  [ Code source Typst (.typ) ] ──▶ [ Typst CLI bundlé ] ──┬──▶ Aperçu SVG temps réel (Scroll Sync)\n                                                          └──▶ Export PDF vectoriel haute résolution\n```\n\nVoici à quoi ressemble concrètement la syntaxe pour une figure centrée avec légende ou un bloc de code annoté — zéro balise HTML intrusive, zéro macro Typst à mémoriser :\n\n```markdown\n![Architecture du système](./architecture.png)\n:width 65%\n:align center\n:caption Pipeline complet d'acquisition temps réel\n\n```rust\nfn main() {\n    println!(\"Hello Typst!\");\n}\n```\n:filename main.rs\n:lines true\n:highlight 2\n```\n\n## Ce qui se passe dans l'extension VS Code\n\nPour que l'expérience reste fluide au quotidien, l'extension TypeScript gère toute la chaîne dans l'IDE :\n- **Zéro dépendance à installer** : comme visible dans `src/extension.ts`, le binaire **Typst CLI** est embarqué directement dans le paquet de l'extension (`isBundledBinaryAvailable`), avec repli automatique sur le `PATH` en développement.\n- **Aperçu SVG incrémental & Scroll Sync** : chaque frappe recompile uniquement le nécessaire et synchronise la position de défilement dans les deux sens entre l'éditeur et le panneau de rendu.\n- **Aide intelligente à l'écriture** : autocomplétion dès que l'on tape `:` sous une image, un titre ou un bloc de citation, infobulles au survol, Coloration syntaxique dédiée (`syntaxes/mk4-annotations.json`), CodeLens et gestionnaire de thèmes Typst personnalisés (`:theme ./rapport.typ`).\n\n```typescript\n// Extrait de src/extension.ts : vérification non-bloquante du binaire Typst bundlé\nif (!isBundledBinaryAvailable(context)) {\n    execFile('typst', ['--version'], (error) => {\n        if (error && (error as NodeJS.ErrnoException).code === 'ENOENT') {\n            vscode.window.showWarningMessage(\n                'MK4 [dev] : binaire Typst bundlé absent...',\n                'Télécharger Typst'\n            );\n        }\n    });\n}\n```\n\n## La difficulté clé : garder la synchronisation et la portabilité\n\nLe plus gros défi a été de préserver l'équilibre entre expressivité et simplicité :\n1. **Éviter d'inventer un énième dialecte propriétaire** : si quelqu'un ouvre un document `mk4` sur GitHub sans l'extension, les annotations restent propres et discrètes sous les éléments, et les formules LaTeX (`$E=mc^2$`), tableaux GFM et liens restent standards.\n2. **Synchronisation bidirectionnelle fiable** : faire correspondre les lignes du Markdown source avec les coordonnées de la page vectorielle SVG générée par Typst demande d'injecter des ancres discrètes durant la transpilation sans perturber la mise en page ni les sauts de page.\n\n## Résultat\n\n`mk4` est aujourd'hui open source sur [GitHub](https://github.com/Forestierr/mk4) et publié sur le [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=rob1forest.mk4). Je l'utilise au quotidien pour mes propres spécifications techniques et rapports à l'HEIG-VD : j'écris à la vitesse du Markdown et j'exporte des PDF propres en un clic.\n\n### Export Typst direct et thèmes personnalisés\n\nUn autre avantage concret de cette architecture est de ne jamais enfermer l'auteur : la commande `mk4.exportTypst` génère le fichier `.typ` intermédiaire si un document demande une retouche manuelle très spécifique. Pour les rapports d'entreprise ou académiques, l'annotation `:theme ./mon_modele.typ` charge directement une feuille de style Typst externe (marges, en-têtes, pieds de page et typographie institutionnelle) tout en conservant un corps de texte en Markdown pur.",
+			"tags": ["Dev"],
+			"projectId": "mk4",
+			"repo": "https://github.com/Forestierr/mk4",
+			"liveUrl": "https://marketplace.visualstudio.com/items?itemName=rob1forest.mk4",
+			"date": "2026-09-20",
+			"isDraft": false,
+			"translations": {
+				"en": {
+					"title": "Why I Built mk4: Bridging Markdown and Typst in a VS Code Extension",
+					"summary": "Inside the design of mk4: keeping .md files 100% portable while unlocking Typst's vector typesetting engine via lightweight annotations, live SVG preview, and bundled CLI.",
+					"content": "Whenever you write an engineering report or technical specification, you hit the same trade-off:\n- **Markdown** is fast, readable, Git-friendly, and universally supported—yet its PDF exports often look like raw browser printouts with poor figure sizing, weak callouts, and awkward page breaks.\n- **Typst** delivers gorgeous vector typography at blistering speed, but forces authors into a dedicated scripting syntax, sacrificing plain-text Markdown portability.\n\nThat frustration led me to build [**mk4**](/projects/mk4) (*Markdown but a little bit better!*), a **VS Code** extension that bridges both worlds without breaking standard `.md` files.\n\n![MK4 interactive live preview in VS Code](https://raw.githubusercontent.com/Forestierr/mk4/master/resources/images/mk4-preview.png)\n\n## The Idea: Portable Markdown Enriched with `:key value` Annotations\n\nThe core design principle of `mk4` is that a `.md` file must remain **100% readable** on GitHub, in Obsidian, or in any text editor—while unlocking Typst layout controls through concise `:key value` annotations right beneath an element.\n\n```text\n  [ Portable .md Source ]\n           │\n           ├──▶ MK4 Parser (document metadata & `:key value` annotations)\n           │\n           ▼\n  [ Generated Typst (.typ) ] ──▶ [ Bundled Typst CLI ] ──┬──▶ Live SVG Preview (Scroll Sync)\n                                                         └──▶ High-Res Vector PDF Export\n```\n\nFor example, centering a captioned figure or styling a code snippet with a filename header and highlighted lines requires zero HTML clutter and zero Typst boilerplate:\n\n```markdown\n![System Architecture](./architecture.png)\n:width 65%\n:align center\n:caption End-to-end real-time acquisition pipeline\n\n```rust\nfn main() {\n    println!(\"Hello Typst!\");\n}\n```\n:filename main.rs\n:lines true\n:highlight 2\n```\n\n## Inside the VS Code Extension\n\nTo keep authoring frictionless, the TypeScript extension bundles the entire toolchain inside VS Code:\n- **Zero external setup**: as implemented in `src/extension.ts`, the **Typst CLI** binary ships directly inside the packaged extension (`isBundledBinaryAvailable`), falling back to the system `PATH` during local development.\n- **Incremental SVG preview & Scroll Sync**: every keystroke triggers fast recompilation with incremental DOM updates and bidirectional scroll synchronization between editor and preview.\n- **Full IDE tooling**: context-aware autocomplete triggered as soon as you type `:` below a block, hover documentation, custom syntax grammar (`syntaxes/mk4-annotations.json`), CodeLens actions, and custom `.typ` template injection (`:theme ./report.typ`).\n\n```typescript\n// Excerpt from src/extension.ts: non-blocking check for bundled Typst binary\nif (!isBundledBinaryAvailable(context)) {\n    execFile('typst', ['--version'], (error) => {\n        if (error && (error as NodeJS.ErrnoException).code === 'ENOENT') {\n            vscode.window.showWarningMessage(\n                'MK4 [dev] : bundled Typst binary missing...',\n                'Download Typst'\n            );\n        }\n    });\n}\n```\n\n## Key Design Challenges Solved\n\n1. **Refusing to create a locked-in dialect**: standard GFM tables, LaTeX math (`$E=mc^2$`), headings, and links work out of the box, and annotations degrade gracefully as unobtrusive plain text if viewed outside VS Code.\n2. **Bidirectional scroll synchronization**: mapping source Markdown line numbers accurately onto Typst's multi-page SVG output required injecting lightweight positional markers during compilation without shifting margins or page breaks.\n\n## Outcome\n\n`mk4` is open source on [GitHub](https://github.com/Forestierr/mk4) and published on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=rob1forest.mk4). I now use it daily for technical specifications and HEIG-VD reports—writing at Markdown speed and exporting crisp Typst PDFs in one click.\n\n### Direct Typst Export and Custom Themes\n\nAnother practical benefit of this architecture is zero lock-in: running `mk4.exportTypst` emits the intermediate `.typ` source whenever a document requires fine-grained manual layout tweaks. For company or academic reports, `:theme ./template.typ` injects a full external Typst stylesheet—governing margins, headers, footers, and typography—while keeping the document body in pure Markdown.",
+					"tags": ["Dev"]
+				}
+			},
+			"readTime": "4 min"
+		},
+		{
+			"id": "podium-2026",
+			"slug": "podium-coulisses-techniques-nextjs-convex",
+			"title": "De la feuille papier au temps réel : les coulisses techniques de Podium (Next.js + Convex)",
+			"summary": "Architecture complète de Podium : synchronisation temps réel juges/spectateurs avec Convex, règles FSG/GymVaud, tests Vitest et Cypress, et déploiement Docker Swarm.",
+			"content": "Dans les compétitions de gymnastique aux agrès en Suisse (règlements **FSG** et **GymVaud**), l'organisation d'un week-end de concours implique des dizaines de gymnastes, plusieurs tournus simultanés, des rotations d'agrès et des doubles saisies de notes. Sur papier, la moindre erreur d'addition ou feuille égarée retarde les classements, tandis que le public attend souvent la remise des prix pour connaître les scores.\n\nDans le cadre de notre cursus à l'**HEIG-VD** (avec [a2va](https://github.com/A2va) et [mehdibenz0](https://github.com/mehdibenz0)), nous avons développé [**Podium**](/projects/podium), une plateforme web temps réel en production sur [podium.rob1forest.com](https://podium.rob1forest.com).\n\n## Choix techniques : Next.js 15, Convex et déploiement Docker Swarm\n\nPlutôt qu'une API REST classique avec du polling manuel pour rafraîchir les écrans spectateurs, nous avons opté pour **Convex** couplé à **Next.js 15** :\n\n```text\n  [ Juges / Admin / Public ]\n             │  HTTPS (Let's Encrypt)\n             ▼\n  [ Traefik v3.5 Reverse Proxy ]\n             │\n             ├──▶ [ Podium Next.js Replica 1 ] ──┐\n             └──▶ [ Podium Next.js Replica 2 ] ──┼──▶ [ Convex Backend Temps Réel ]\n                                                  │        (Queries réactives + Auth + Présence)\n             [ Cache local Dexie (IndexedDB) ] ◀──┘\n```\n\nPourquoi **Convex** ?\n- **Réactivité native** : dès qu'un jury valide une note sur sa tablette, les requêtes souscrites côté administration et affichage public se mettent à jour instantanément sans configuration WebSocket manuelle.\n- **Modélisation typée de bout en bout** : le schéma TypeScript (`convex/schema.ts`) garantit la cohérence entre les tables métier (`competition`, `turnus`, `group`, `judgePanel`, `score`, `result`) et les composants React.\n\n```typescript\n// Extrait de convex/schema.ts : structuration des jurys, notes et tournus\njudgePanel: defineTable({\n    judgesId: v.array(v.id(\"users\")),\n    apparatus: v.string(),\n    competitionId: v.id(\"competition\"),\n}).index(\"by_competition\", [\"competitionId\"]),\n\nscore: defineTable({\n    judgesPanelId: v.id(\"judgePanel\"),\n    gymnastId: v.id(\"gymnast\"),\n    score1: v.number(),\n    score2: v.number(),\n    average: v.number(),\n    validated: v.optional(v.boolean()),\n})\n    .index(\"by_gymnast\", [\"gymnastId\"])\n    .index(\"by_judgePanel\", [\"judgesPanelId\"]),\n```\n\n## Les difficultés métier et terrain résolues\n\n### 1. Règles FSG / GymVaud et accès simplifié des juges\nSur le terrain, les juges ne doivent pas créer un mot de passe complexe avant le début d'un concours. Nous avons donc intégré un accès par **code temporaire** (`judgeCompetitionAccess` avec fenêtre horaire configurable `earlyAccessMinutes` / `closeOnTimeEnd`) et un suivi de présence en direct via `@convex-dev/presence` pour savoir quels agrès sont actifs.\n\nCôté calcul, les règles varient selon les concours individuels ou par équipes (`teamResult`) et les rotations d'agrès (`apparatusStart` → `apparatusCurrent`). Toute cette logique métier est encapsulée et couverte par une suite de tests **Vitest**, complétée par des tests bout en bout **Cypress** simulant le parcours complet admin → juge → spectateur.\n\n### 2. Résilience réseau et mises à jour sans coupure\nLes salles de gymnastique n'ont pas toujours un Wi-Fi parfait : l'application s'appuie sur **Dexie** (IndexedDB) pour sécuriser l'état local et génère les feuilles de résultats officielles directement côté client via **jsPDF** / `jspdf-autotable`.\n\nEn production, le service tourne sur **Docker Swarm** avec **2 répliques** derrière **Traefik v3.5**, ce qui permet de déployer de nouvelles versions (`ghcr.io/forestierr/podium`) sans interrompre une compétition en cours.\n\n## Résultat\n\n[Podium](https://podium.rob1forest.com) remplace efficacement la paperasse tout en offrant une interface claire aux spectateurs. Ce projet m'a permis d'aller bien au-delà de l'embarqué pur : architecture distribuée temps réel, tests E2E automatisés et exploitation Docker Swarm en production.\n\n### Modélisation des rotations et validation des notes\n\nDans une compétition de gymnastique aux agrès, chaque groupe passe successivement aux anneaux, au sol, à la barre fixe, au saut et aux barres parallèles selon un ordre défini par le `turnus`. Modéliser `apparatusStart`, `apparatusCurrent` et `rotationIndex` directement dans Convex permet à chaque jury de voir uniquement les gymnastes attendus à son agrès à l'instant T, tout en gardant un historique complet des notes saisies et validées avant publication officielle.",
+			"tags": ["Dev", "Product"],
+			"projectId": "podium",
+			"repo": "https://github.com/Forestierr/podium",
+			"liveUrl": "https://podium.rob1forest.com",
+			"date": "2026-07-10",
+			"isDraft": false,
+			"translations": {
+				"en": {
+					"title": "From Paper Sheets to Real Time: Inside Podium's Architecture (Next.js + Convex)",
+					"summary": "A technical look under the hood of Podium: real-time judge-to-spectator sync with Convex, FSG/GymVaud rules, Vitest and Cypress testing, and Docker Swarm deployment.",
+					"content": "At Swiss gymnastics competitions (under **FSG** and **GymVaud** rules), running a weekend event means coordinating dozens of gymnasts, parallel `turnus` sessions, apparatus rotations, and dual-judge score entry. On paper, a single arithmetic slip or misplaced sheet delays podium results, while spectators wait until the closing ceremony to see standings.\n\nAs part of our engineering curriculum at **HEIG-VD** (alongside [a2va](https://github.com/A2va) and [mehdibenz0](https://github.com/mehdibenz0)), we built [**Podium**](/projects/podium), a real-time scoring platform running in production at [podium.rob1forest.com](https://podium.rob1forest.com).\n\n## Technical Stack: Next.js 15, Convex, and Docker Swarm\n\nInstead of bolting manual polling onto a traditional REST API for live scoreboards, we paired **Next.js 15** with **Convex**:\n\n```text\n  [ Judges / Admin / Spectators ]\n             │  HTTPS (Let's Encrypt)\n             ▼\n  [ Traefik v3.5 Reverse Proxy ]\n             │\n             ├──▶ [ Podium Next.js Replica 1 ] ──┐\n             └──▶ [ Podium Next.js Replica 2 ] ──┼──▶ [ Convex Real-Time Backend ]\n                                                  │        (Reactive Queries + Auth + Presence)\n             [ Local Dexie Cache (IndexedDB) ] ◀──┘\n```\n\nWhy **Convex**?\n- **Built-in reactivity**: as soon as a judge submits a score from a tablet, subscribed admin dashboards and public leaderboards refresh automatically without custom WebSocket plumbing.\n- **End-to-end typed schema**: `convex/schema.ts` enforces strict contracts between competition tables (`competition`, `turnus`, `group`, `judgePanel`, `score`, `result`) and React UI components.\n\n```typescript\n// Excerpt from convex/schema.ts: judge panels and apparatus score tables\njudgePanel: defineTable({\n    judgesId: v.array(v.id(\"users\")),\n    apparatus: v.string(),\n    competitionId: v.id(\"competition\"),\n}).index(\"by_competition\", [\"competitionId\"]),\n\nscore: defineTable({\n    judgesPanelId: v.id(\"judgePanel\"),\n    gymnastId: v.id(\"gymnast\"),\n    score1: v.number(),\n    score2: v.number(),\n    average: v.number(),\n    validated: v.optional(v.boolean()),\n})\n    .index(\"by_gymnast\", [\"gymnastId\"])\n    .index(\"by_judgePanel\", [\"judgesPanelId\"]),\n```\n\n## Key Domain & Operational Challenges Solved\n\n### 1. FSG / GymVaud Rules & Frictionless Judge Access\nOn competition day, volunteer judges cannot afford complex account onboarding. We built time-boxed **access code authentication** (`judgeCompetitionAccess` with `earlyAccessMinutes` and `closeOnTimeEnd` controls) alongside live presence tracking via `@convex-dev/presence` so organizers can monitor active apparatus panels in real time.\n\nScoring rules across individual categories, team standings (`teamResult`), and apparatus rotations (`apparatusStart` → `apparatusCurrent`) are verified by a **Vitest** integration suite, backed by **Cypress** E2E tests covering admin, judge, and spectator flows.\n\n### 2. Venue Resilience & Zero-Downtime Deployment\nSports halls rarely guarantee flawless Wi-Fi: **Dexie** (IndexedDB) backs local client state, and official printable result sheets are generated directly in-browser via **jsPDF** and `jspdf-autotable`.\n\nIn production, the app runs on **Docker Swarm** with **2 replicas** behind **Traefik v3.5**, allowing rolling updates (`ghcr.io/forestierr/podium`) without interrupting an ongoing event.\n\n## Outcome\n\n[Podium](https://podium.rob1forest.com) streamlines competition logistics for organizers while giving spectators live clarity. Working on it broadened my skills far beyond embedded firmware into real-time web architecture, automated E2E testing, and Docker Swarm operations.\n\n### Modeling Apparatus Rotations and Score Validation\n\nDuring an apparatus gymnastics meet, each group rotates sequentially through rings, floor, horizontal bar, vault, and parallel bars according to a `turnus` schedule. Modeling `apparatusStart`, `apparatusCurrent`, and `rotationIndex` directly inside Convex ensures every judge panel sees only the gymnasts currently assigned to its apparatus while preserving a full audit trail of raw and validated scores prior to official publication.",
+					"tags": ["Dev", "Product"]
+				}
+			},
+			"readTime": "4 min"
 		},
 		{
 			"id": "podium",
 			"slug": "podium-app-agres",
 			"title": "Podium : Application de notation pour les agrès",
 			"summary": "Une application logicielle pour gérer les scores lors des compétitions de gymnastique aux agrès.",
-			"content": "# Podium\n\nLes compétitions de gymnastique aux agrès nécessitent une gestion rigoureuse des notes, souvent complexe à gérer avec de simples feuilles de papier. C'est pourquoi j'ai développé **Podium**.\n\n## Fonctionnalités\n- Saisie rapide des notes par les juges.\n- Calcul automatique des classements.\n- Affichage en temps réel pour le public.\n\nCe projet montre ma capacité à créer des applications logicielles complètes répondant à un besoin métier spécifique, en dehors de la programmation bas niveau.",
+			"content": "Les compétitions de gymnastique aux agrès nécessitent une gestion rigoureuse des notes, souvent complexe à gérer avec de simples feuilles de papier. C'est pourquoi j'ai développé **Podium**.\n\n## Fonctionnalités\n- Saisie rapide des notes par les juges.\n- Calcul automatique des classements.\n- Affichage en temps réel pour le public.\n\nCe projet montre ma capacité à créer des applications logicielles complètes répondant à un besoin métier spécifique, en dehors de la programmation bas niveau. Retrouvez l'article détaillé sur son architecture dans [les coulisses techniques de Podium](/blog/podium-coulisses-techniques-nextjs-convex) et la [fiche projet](/projects/podium).",
+			"tags": ["Dev"],
+			"projectId": "podium",
+			"repo": "https://github.com/Forestierr/podium",
+			"liveUrl": "https://podium.rob1forest.com",
 			"date": "2024-04-20",
-			"readTime": "3 min",
+			"isDraft": false,
 			"translations": {
 				"en": {
 					"title": "Podium: Scoring App for Gymnastics",
 					"summary": "A software application to manage scores during gymnastics competitions.",
-					"content": "# Podium\n\nGymnastics competitions require rigorous score management, often complex to handle with simple sheets of paper. That's why I developed **Podium**.\n\n## Features\n- Quick score entry by judges.\n- Automatic ranking calculation.\n- Real-time display for the audience.\n\nThis project demonstrates my ability to create complete software applications meeting a specific business need, outside of low-level programming."
+					"content": "Gymnastics competitions require rigorous score management, often complex to handle with simple sheets of paper. That's why I developed **Podium**.\n\n## Features\n- Quick score entry by judges.\n- Automatic ranking calculation.\n- Real-time display for the audience.\n\nThis project demonstrates my ability to create complete software applications meeting a specific business need, outside of low-level programming. For the full technical deep dive, read [Inside Podium's Architecture](/blog/podium-coulisses-techniques-nextjs-convex) or visit the [project page](/projects/podium).",
+					"tags": ["Dev"]
 				}
-			}
+			},
+			"readTime": "1 min"
 		},
 		{
-			"id": "1782215445950",
-			"title": "Test code",
-			"slug": "test-code",
-			"summary": "test de la syntaxe de code",
-			"content": "# Test\n\nceci est du code python :\n\n```python\ntest = 2\ntest + 2\nprint(test)\n\nif test == 4 :\n    print(\"HOURA\")\n```",
-			"date": "2026-06-23",
-			"readTime": "1 min",
+			"id": "light-trainer",
+			"slug": "light-trainer-sport",
+			"title": "Light Trainer : L'électronique au service du sport",
+			"summary": "Développement d'un système de lumières réactives pour améliorer les réflexes des sportifs.",
+			"content": "Le **Light Trainer** est un projet pensé pour les sportifs, visant à améliorer leur temps de réaction et leur agilité.\n\n## Le principe\nLe système est composé de plusieurs \"plots\" lumineux disposés autour du sportif. Lorsqu'une lumière s'allume, l'athlète doit l'éteindre le plus rapidement possible en passant sa main ou son pied à proximité (grâce à un capteur).\n\n## Aspect Technique\n- **Communication sans fil** : Les différents plots communiquent entre eux en **ESP-NOW (2.4 GHz)** sur **XIAO ESP32-C3** avec une latence minimale.\n- **Capteurs de proximité** : Télémètre laser **VL53L0X** pour détecter l'action de l'athlète sans contact physique violent.\n\nVoici un exemple simplifié du code d'interruption pour détecter la main du sportif sur un plot :\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nCe projet m'a permis d'approfondir la conception de systèmes embarqués distribués et temps réel. Le code et les schémas KiCad sont disponibles sur [GitHub](https://github.com/Forestierr/Light_trainer) et sur la [fiche projet](/projects/light-trainer).",
+			"tags": ["Embedded"],
+			"projectId": "light-trainer",
+			"repo": "https://github.com/Forestierr/Light_trainer",
+			"date": "2024-02-05",
 			"isDraft": false,
 			"translations": {
 				"en": {
-					"title": "Test code",
-					"summary": "testing the code syntax",
-					"content": "# Test\n\nthis is python code:\n\n```python\ntest = 2\ntest + 2\nprint(test)\n\nif test == 4 :\n    print(\"HOURA\")\n```"
+					"title": "Light Trainer: Electronics for Sports",
+					"summary": "Development of a reactive light system to improve athletes' reflexes.",
+					"content": "The **Light Trainer** is a project designed for athletes, aiming to improve their reaction time and agility.\n\n## The Concept\nThe system consists of several luminous \"pods\" arranged around the athlete. When a light turns on, the athlete must turn it off as quickly as possible by passing their hand or foot nearby (thanks to a sensor).\n\n## Technical Aspect\n- **Wireless Communication**: Pods communicate in a self-organizing **ESP-NOW (2.4 GHz)** mesh on **XIAO ESP32-C3** with minimal latency.\n- **Proximity Sensors**: A **VL53L0X** laser Time-of-Flight sensor detects the athlete's motion without physical impact.\n\nHere is a simplified example of the interrupt code to detect the athlete's hand on a pod:\n\n```cpp\nvoid IRAM_ATTR detectHandISR() {\n    uint32_t currentTime = millis();\n    // Anti-rebond (debounce) de 50ms\n    if (currentTime - lastTriggerTime > 50) {\n        if (isActive) {\n            turnOffLight();\n            sendScoreToMaster();\n        }\n        lastTriggerTime = currentTime;\n    }\n}\n```\n\nThis project allowed me to deepen my knowledge of distributed and real-time embedded systems design. Source code and KiCad schematics are available on [GitHub](https://github.com/Forestierr/Light_trainer) and on the [project page](/projects/light-trainer).",
+					"tags": ["Embedded"]
 				}
-			}
+			},
+			"readTime": "1 min"
+		},
+		{
+			"id": "love-box",
+			"slug": "creation-de-la-love-box",
+			"title": "Création de la Love Box (IoT)",
+			"summary": "Comment j'ai conçu une boîte connectée pour transmettre des photos et des dessins à distance.",
+			"content": "Dans un monde où les messages instantanés sont devenus banals, j'ai voulu créer un objet tangible et émotionnel : la **Love Box**.\n\n## Qu'est-ce que c'est ?\nIl s'agit d'une petite boîte connectée (IoT) qui permet de recevoir des images, des dessins ou des petits messages. Quand un nouveau message arrive, un indicateur visuel (ou mécanique) prévient la personne. En ouvrant la boîte, elle découvre le dessin sur un écran.\n\n## Conception Embarquée\nCe projet mêle plusieurs compétences :\n- **Microcontrôleur** : Pour gérer la connexion Wi-Fi et l'écran.\n- **Électronique** : Conception du circuit d'alimentation et gestion de l'écran.\n- **Backend / API** : Un système pour envoyer les images depuis un smartphone vers la boîte.\n\nC'est un excellent exemple de la façon dont les systèmes embarqués peuvent être utilisés pour créer des objets poétiques et connectés. Retrouvez aussi la [fiche projet](/projects/love-box).",
+			"tags": ["Embedded"],
+			"projectId": "love-box",
+			"date": "2023-11-10",
+			"isDraft": false,
+			"translations": {
+				"en": {
+					"title": "Creating the Love Box (IoT)",
+					"summary": "How I designed a connected box to transmit photos and drawings remotely.",
+					"content": "In a world where instant messages have become mundane, I wanted to create a tangible and emotional object: the **Love Box**.\n\n## What is it?\nIt's a small connected box (IoT) that allows receiving images, drawings, or short messages. When a new message arrives, a visual (or mechanical) indicator alerts the person. Upon opening the box, they discover the drawing on a screen.\n\n## Embedded Design\nThis project combines several skills:\n- **Microcontroller**: To manage the Wi-Fi connection and the screen.\n- **Electronics**: Power circuit design and screen management.\n- **Backend / API**: A system to send images from a smartphone to the box.\n\nIt's an excellent example of how embedded systems can be used to create poetic and connected objects. See also the [project page](/projects/love-box).",
+					"tags": ["Embedded"]
+				}
+			},
+			"readTime": "1 min"
+		},
+		{
+			"id": "tpi-knx",
+			"slug": "tpi-controle-lumiere-knx",
+			"title": "Mon TPI : Contrôle de lumière KNX et Automatisation",
+			"summary": "Retour sur mon travail de fin d'apprentissage (TPI) alliant domotique KNX, détection de présence et interface web.",
+			"content": "Mon Travail Pratique Individuel (TPI) de fin d'apprentissage a été un projet complet et passionnant, regroupant tout ce que j'avais appris en électronique et en informatique.\n\n## Le concept\nLe but était de concevoir un système de contrôle d'éclairage intelligent. L'idée principale était de combiner la robustesse du standard **KNX** (très utilisé dans la domotique et l'industrie) avec des fonctionnalités d'automatisation modernes.\n\n## Les fonctionnalités clés\n1. **Interface Web (Horaire)** : Une interface web permettant de programmer des horaires d'allumage et d'extinction.\n2. **Contrôleur KNX** : Le cœur du système qui gère la communication matérielle.\n3. **Détection de personne** : L'automatisation des lumières via des capteurs de présence pour optimiser la consommation énergétique.\n\n## Défis techniques\nL'un des plus grands défis a été de faire communiquer l'interface web haut niveau avec le bus de terrain KNX en temps réel, tout en gérant la logique des capteurs de détection. Cela m'a permis de travailler sur toute la chaîne, du matériel (hardware) jusqu'au logiciel (software). Le code source et le cahier des charges complet sont disponibles sur [GitHub](https://github.com/Forestierr/TPI-Controle-lumieres-knx) et sur la [fiche projet](/projects/tpi-knx).",
+			"tags": ["Embedded"],
+			"projectId": "tpi-knx",
+			"repo": "https://github.com/Forestierr/TPI-Controle-lumieres-knx",
+			"date": "2023-06-15",
+			"isDraft": false,
+			"translations": {
+				"en": {
+					"title": "Final Project: KNX Light Control & Automation",
+					"summary": "A look back at my final apprenticeship project combining KNX home automation, presence detection, and a web interface.",
+					"content": "My final apprenticeship project (TPI) was a complete and exciting endeavor, bringing together everything I had learned in electronics and computer science.\n\n## The Concept\nThe goal was to design a smart lighting control system. The main idea was to combine the robustness of the **KNX** standard (widely used in home automation and industry) with modern automation features.\n\n## Key Features\n1. **Web Interface (Scheduling)**: A web interface allowing users to schedule turn-on and turn-off times.\n2. **KNX Controller**: The core of the system managing hardware communication.\n3. **Presence Detection**: Automating lights via presence sensors to optimize energy consumption.\n\n## Technical Challenges\nOne of the biggest challenges was making the high-level web interface communicate with the KNX fieldbus in real-time, while managing the logic of the detection sensors. This allowed me to work on the entire chain, from hardware to software. The source code and full specifications are available on [GitHub](https://github.com/Forestierr/TPI-Controle-lumieres-knx) and on the [project page](/projects/tpi-knx).",
+					"tags": ["Embedded"]
+				}
+			},
+			"readTime": "1 min"
 		}
 	]
 }

@@ -1,5 +1,6 @@
 import {
 	ArrowLeft,
+	BookOpen,
 	Calendar,
 	ExternalLink,
 	GitBranch as Github,
@@ -8,10 +9,12 @@ import {
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useParams } from "react-router-dom";
+import MarkdownRenderer from "../components/MarkdownRenderer";
 import SEO from "../components/SEO";
 import TerminalPrompt from "../components/TerminalPrompt";
 import { useFetch } from "../hooks/useFetch";
 import type { Project } from "../types";
+import { getLocalizedLang } from "../utils/blog";
 
 const ProjectDetail: React.FC = () => {
 	const { t, i18n } = useTranslation();
@@ -30,14 +33,16 @@ const ProjectDetail: React.FC = () => {
 		return <Navigate to="/projects" replace />;
 	}
 
-	const lang = i18n.language as "en" | "fr";
+	const lang = getLocalizedLang(i18n.language);
 	const title = project.translations?.[lang]?.title || project.title;
 	const description =
 		project.translations?.[lang]?.description || project.description;
+	const content = project.translations?.[lang]?.content || project.content;
+	const tags = project.translations?.[lang]?.tags || project.tags;
 
 	return (
 		<div className="space-y-8 pb-20">
-			<SEO title={title} description={description} />
+			<SEO title={title} description={description} image={project.image} />
 			<Link
 				to="/projects"
 				className="terminal-link inline-flex items-center gap-2 mb-4 uppercase text-sm font-bold"
@@ -63,7 +68,7 @@ const ProjectDetail: React.FC = () => {
 						</div>
 
 						<div className="flex flex-wrap gap-2 mb-6">
-							{project.tags.map((tag) => (
+							{tags.map((tag) => (
 								<span
 									key={tag}
 									className="text-xs border border-current px-2 py-0.5 flex items-center gap-1"
@@ -81,7 +86,7 @@ const ProjectDetail: React.FC = () => {
 									rel="noopener noreferrer"
 									className="terminal-link inline-flex items-center gap-2 uppercase text-sm font-bold"
 								>
-									<Github size={16} /> [ GitHub ]
+									<Github size={16} /> [ {t("projects.source_code")} ]
 								</a>
 							)}
 							{project.link && project.link !== "#" && (
@@ -91,15 +96,40 @@ const ProjectDetail: React.FC = () => {
 									rel="noopener noreferrer"
 									className="terminal-link inline-flex items-center gap-2 uppercase text-sm font-bold"
 								>
-									<ExternalLink size={16} /> [ Live Demo ]
+									<ExternalLink size={16} /> [ {t("projects.live_demo")} ]
 								</a>
+							)}
+							{project.blogSlug && (
+								<Link
+									to={`/blog/${project.blogSlug}`}
+									className="terminal-link inline-flex items-center gap-2 uppercase text-sm font-bold"
+								>
+									<BookOpen size={16} /> [ {t("projects.read_article")} ]
+								</Link>
 							)}
 						</div>
 					</header>
 
-					<div className="prose prose-invert max-w-none">
-						<p className="text-lg opacity-80 leading-relaxed">{description}</p>
-					</div>
+					{project.image && (
+						<div className="mb-8 border border-white/20 overflow-hidden bg-black">
+							<img
+								src={project.image}
+								alt={title}
+								loading="lazy"
+								className="w-full max-h-[460px] object-cover"
+							/>
+						</div>
+					)}
+
+					{content ? (
+						<MarkdownRenderer content={content} />
+					) : (
+						<div className="prose prose-invert max-w-none">
+							<p className="text-lg opacity-80 leading-relaxed">
+								{description}
+							</p>
+						</div>
+					)}
 				</div>
 			</section>
 

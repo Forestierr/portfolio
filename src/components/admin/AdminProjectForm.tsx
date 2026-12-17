@@ -150,7 +150,7 @@ const AdminProjectForm: React.FC<AdminProjectFormProps> = ({
 						htmlFor="proj-tags"
 						className="block text-xs uppercase font-bold"
 					>
-						Tags:
+						Tags (FR):
 					</label>
 					<input
 						id="proj-tags"
@@ -158,6 +158,93 @@ const AdminProjectForm: React.FC<AdminProjectFormProps> = ({
 						value={project.tags}
 						onChange={(e) => setProject({ ...project, tags: e.target.value })}
 						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="proj-tags-en"
+						className="block text-xs uppercase font-bold"
+					>
+						Tags (EN):
+					</label>
+					<input
+						id="proj-tags-en"
+						type="text"
+						value={translations.en?.tags || ""}
+						onChange={(e) =>
+							setTranslations({
+								...translations,
+								en: { ...translations.en, tags: e.target.value },
+							})
+						}
+						className="w-full bg-black border border-white/20 p-2 outline-none focus:border-white font-mono text-gray-400 focus:text-white"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="proj-image"
+						className="block text-xs uppercase font-bold"
+					>
+						Image URL:
+					</label>
+					<input
+						id="proj-image"
+						type="text"
+						value={project.image || ""}
+						onChange={(e) => setProject({ ...project, image: e.target.value })}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="space-y-2">
+					<label
+						htmlFor="proj-blog-slug"
+						className="block text-xs uppercase font-bold"
+					>
+						Related Blog Slug:
+					</label>
+					<input
+						id="proj-blog-slug"
+						type="text"
+						value={project.blogSlug || ""}
+						onChange={(e) =>
+							setProject({ ...project, blogSlug: e.target.value })
+						}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
+					/>
+				</div>
+				<div className="md:col-span-2 space-y-2">
+					<label
+						htmlFor="proj-content-fr"
+						className="block text-xs uppercase font-bold"
+					>
+						Content (FR - Markdown):
+					</label>
+					<textarea
+						id="proj-content-fr"
+						value={project.content || ""}
+						onChange={(e) =>
+							setProject({ ...project, content: e.target.value })
+						}
+						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono h-40"
+					/>
+				</div>
+				<div className="md:col-span-2 space-y-2">
+					<label
+						htmlFor="proj-content-en"
+						className="block text-xs uppercase font-bold"
+					>
+						Content (EN - Markdown):
+					</label>
+					<textarea
+						id="proj-content-en"
+						value={translations.en?.content || ""}
+						onChange={(e) =>
+							setTranslations({
+								...translations,
+								en: { ...translations.en, content: e.target.value },
+							})
+						}
+						className="w-full bg-black border border-white/20 p-2 outline-none focus:border-white font-mono h-40 text-gray-400 focus:text-white"
 					/>
 				</div>
 				<div className="space-y-2">

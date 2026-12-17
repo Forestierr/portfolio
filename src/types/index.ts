@@ -1,16 +1,33 @@
+export interface ProjectTranslation {
+	title?: string;
+	description?: string;
+	content?: string;
+	tags?: string[];
+}
+
 export interface Project {
 	id: string;
 	title: string;
 	description: string;
+	content?: string;
+	image?: string;
 	tags: string[];
 	link: string;
 	repo?: string;
+	blogSlug?: string;
 	date: string;
 	isDraft?: boolean;
 	translations?: {
-		en?: { title?: string; description?: string };
-		fr?: { title?: string; description?: string };
+		en?: ProjectTranslation;
+		fr?: ProjectTranslation;
 	};
+}
+
+export interface BlogPostTranslation {
+	title?: string;
+	summary?: string;
+	content?: string;
+	tags?: string[];
 }
 
 export interface BlogPost {
@@ -19,12 +36,16 @@ export interface BlogPost {
 	title: string;
 	summary: string;
 	content: string;
+	tags?: string[];
+	projectId?: string;
+	repo?: string;
+	liveUrl?: string;
 	date: string;
 	readTime: string;
 	isDraft?: boolean;
 	translations?: {
-		en?: { title?: string; summary?: string; content?: string };
-		fr?: { title?: string; summary?: string; content?: string };
+		en?: BlogPostTranslation;
+		fr?: BlogPostTranslation;
 	};
 }
 

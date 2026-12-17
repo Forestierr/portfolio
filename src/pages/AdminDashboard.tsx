@@ -8,6 +8,20 @@ import AdminItemList from "../components/admin/AdminItemList";
 import AdminProjectForm from "../components/admin/AdminProjectForm";
 import SEO from "../components/SEO";
 import type { BlogPost, Project } from "../types";
+import { calculateReadTime, slugify } from "../utils/blog";
+
+const parseTags = (raw: string | string[] | undefined): string[] => {
+	if (Array.isArray(raw)) {
+		return raw.map((tag) => tag.trim()).filter(Boolean);
+	}
+	if (typeof raw === "string") {
+		return raw
+			.split(",")
+			.map((tag) => tag.trim())
+			.filter(Boolean);
+	}
+	return [];
+};
 
 const AdminDashboard: React.FC = () => {
 	const { t } = useTranslation();
@@ -23,9 +37,12 @@ const AdminDashboard: React.FC = () => {
 	const [project, setProject] = useState({
 		title: "",
 		description: "",
+		content: "",
+		image: "",
 		tags: "",
 		link: "",
 		repo: "",
+		blogSlug: "",
 		date: new Date().toISOString().slice(0, 7),
 		isDraft: false,
 	});
@@ -35,6 +52,10 @@ const AdminDashboard: React.FC = () => {
 		slug: "",
 		summary: "",
 		content: "",
+		tags: "",
+		projectId: "",
+		repo: "",
+		liveUrl: "",
 		date: new Date().toISOString().slice(0, 10),
 		readTime: "5 min",
 		isDraft: false,
@@ -73,9 +94,12 @@ const AdminDashboard: React.FC = () => {
 		setProject({
 			title: "",
 			description: "",
+			content: "",
+			image: "",
 			tags: "",
 			link: "",
 			repo: "",
+			blogSlug: "",
 			date: new Date().toISOString().slice(0, 7),
 			isDraft: false,
 		});
@@ -84,6 +108,10 @@ const AdminDashboard: React.FC = () => {
 			slug: "",
 			summary: "",
 			content: "",
+			tags: "",
+			projectId: "",
+			repo: "",
+			liveUrl: "",
 			date: new Date().toISOString().slice(0, 10),
 			readTime: "5 min",
 			isDraft: false,
@@ -92,9 +120,13 @@ const AdminDashboard: React.FC = () => {
 
 	const autoTranslate = async (type: "projects" | "blog") => {
 		setStatus("TRANSLATING...");
-		const fields =
+		const fields: Record<string, string> =
 			type === "projects"
-				? { title: project.title, description: project.description }
+				? {
+						title: project.title,
+						description: project.description,
+						...(project.content ? { content: project.content } : {}),
+					}
 				: { title: blog.title, summary: blog.summary, content: blog.content };
 
 		const translated: any = {};
@@ -149,17 +181,23 @@ const AdminDashboard: React.FC = () => {
 		const url = editingId ? `/api/projects/${editingId}` : "/api/projects";
 		const method = editingId ? "PUT" : "POST";
 
+		const enTags = parseTags(translations.en?.tags);
+		const formattedTranslations = {
+			...translations,
+			en: {
+				...translations.en,
+				...(enTags.length > 0 ? { tags: enTags } : { tags: undefined }),
+			},
+		};
+
 		try {
 			const res = await fetch(url, {
 				method,
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
 					...project,
-					tags:
-						typeof project.tags === "string"
-							? project.tags.split(",").map((t) => t.trim())
-							: project.tags,
-					translations,
+					tags: parseTags(project.tags),
+					translations: formattedTranslations,
 				}),
 			});
 			if (res.ok) {
@@ -187,13 +225,24 @@ const AdminDashboard: React.FC = () => {
 
 	const editProject = (p: Project) => {
 		setEditingId(p.id);
-		setTranslations(p.translations || { en: {} });
+		setTranslations({
+			...(p.translations || { en: {} }),
+			en: {
+				...(p.translations?.en || {}),
+				tags: Array.isArray(p.translations?.en?.tags)
+					? p.translations.en.tags.join(", ")
+					: p.translations?.en?.tags || "",
+			},
+		});
 		setProject({
 			title: p.title,
 			description: p.description,
+			content: p.content || "",
+			image: p.image || "",
 			tags: p.tags.join(", "),
 			link: p.link,
 			repo: p.repo || "",
+			blogSlug: p.blogSlug || "",
 			date: p.date,
 			isDraft: !!p.isDraft,
 		});
@@ -207,11 +256,21 @@ const AdminDashboard: React.FC = () => {
 		const url = editingId ? `/api/blog/${editingId}` : "/api/blog";
 		const method = editingId ? "PUT" : "POST";
 
+		const cleanSlug = slugify(blog.slug || blog.title);
+		const computedReadTime =
+			blog.readTime || calculateReadTime(blog.content || "");
+
 		try {
 			const res = await fetch(url, {
 				method,
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ ...blog, translations }),
+				body: JSON.stringify({
+					...blog,
+					slug: cleanSlug,
+					readTime: computedReadTime,
+					tags: parseTags(blog.tags),
+					translations,
+				}),
 			});
 			if (res.ok) {
 				setStatus(editingId ? "ARTICLE_UPDATED" : "ARTICLE_PUBLISHED");
@@ -244,6 +303,10 @@ const AdminDashboard: React.FC = () => {
 			slug: p.slug,
 			summary: p.summary,
 			content: p.content,
+			tags: (p.tags || []).join(", "),
+			projectId: p.projectId || "",
+			repo: p.repo || "",
+			liveUrl: p.liveUrl || "",
 			date: p.date,
 			readTime: p.readTime,
 			isDraft: !!p.isDraft,
@@ -254,11 +317,11 @@ const AdminDashboard: React.FC = () => {
 
 	const BLOG_TEMPLATES = {
 		tutorial:
-			"# Tutorial: Title\n\n## Introduction\nBriefly describe what we will build.\n\n## Prerequisites\n- Knowledge of X\n- Tool Y installed\n\n## Implementation\nStep-by-step guide goes here.\n\n## Conclusion\nFinal thoughts.",
+			"## Introduction\nBriefly describe what we will build.\n\n## Prerequisites\n- Knowledge of X\n- Tool Y installed\n\n## Implementation\nStep-by-step guide goes here.\n\n## Conclusion\nFinal thoughts.",
 		release:
-			"# Release Notes: v1.x.x\n\n## Features\n- Added X functionality\n- Improved Y performance\n\n## Bug Fixes\n- Fixed Z crash\n\n## Contributors\nThanks to everyone involved!",
+			"## Features\n- Added X functionality\n- Improved Y performance\n\n## Bug Fixes\n- Fixed Z crash\n\n## Contributors\nThanks to everyone involved!",
 		thought:
-			"# Dev Thoughts: Topic\n\nI've been thinking about X lately...\n\n> Quote or main point here\n\nWhat do you think? Let me know!",
+			"## Context\nI've been thinking about X lately...\n\n> Quote or main point here\n\nWhat do you think? Let me know!",
 	};
 
 	const loadTemplate = (type: keyof typeof BLOG_TEMPLATES) => {

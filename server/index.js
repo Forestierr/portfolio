@@ -573,7 +573,7 @@ app.get("/sitemap.xml", async (req, res) => {
 });
 
 // Fallback to index.html for SPA routing with Server-Side Open Graph Injection
-app.get("/*splat", async (req, res, next) => {
+app.get(["/", "/*splat"], async (req, res, next) => {
 	if (req.path.startsWith("/api")) {
 		return next();
 	}

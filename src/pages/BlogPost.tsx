@@ -40,11 +40,12 @@ const BlogPost: React.FC = () => {
 	const content = post.translations?.[lang]?.content || post.content;
 	const tags = post.translations?.[lang]?.tags || post.tags || [];
 	const readTime = content ? calculateReadTime(content) : post.readTime;
+	const firstImage = content.match(/!\[[^\]]*\]\(([^)]+)\)/)?.[1];
 	const hasRelatedLinks = !!(post.projectId || post.repo || post.liveUrl);
 
 	return (
 		<div className="space-y-8 pb-20">
-			<SEO title={title} description={summary} article />
+			<SEO title={title} description={summary} image={firstImage} article />
 			<Link
 				to="/blog"
 				className="terminal-link inline-flex items-center gap-2 mb-4 uppercase text-sm font-bold"

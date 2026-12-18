@@ -9,6 +9,14 @@ interface SEOProps {
 	article?: boolean;
 }
 
+const resolveImageUrl = (image?: string): string => {
+	const raw = image || "/terminal_512x512.png";
+	if (/^https?:\/\//i.test(raw)) {
+		return raw;
+	}
+	return `${window.location.origin}${raw.startsWith("/") ? "" : "/"}${raw}`;
+};
+
 const SEO: React.FC<SEOProps> = ({ title, description, image, article }) => {
 	const { t, i18n } = useTranslation();
 
@@ -18,7 +26,7 @@ const SEO: React.FC<SEOProps> = ({ title, description, image, article }) => {
 	const seo = {
 		title: title ? `${title} | ${siteName}` : `${siteName} | ${defaultTitle}`,
 		description: description || t("seo.default_description"),
-		image: `${window.location.origin}${image || "/terminal_512x512.png"}`,
+		image: resolveImageUrl(image),
 		url: window.location.href,
 	};
 
@@ -27,10 +35,11 @@ const SEO: React.FC<SEOProps> = ({ title, description, image, article }) => {
 			<html lang={i18n.language} />
 			<title>{seo.title}</title>
 			<meta name="description" content={seo.description} />
-			<meta name="image" content={seo.image} />
+			<link rel="canonical" href={seo.url} />
 
+			<meta property="og:type" content={article ? "article" : "website"} />
+			<meta property="og:site_name" content={siteName} />
 			{seo.url && <meta property="og:url" content={seo.url} />}
-			{(article ? true : null) && <meta property="og:type" content="article" />}
 			{seo.title && <meta property="og:title" content={seo.title} />}
 			{seo.description && (
 				<meta property="og:description" content={seo.description} />

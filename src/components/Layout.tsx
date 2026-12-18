@@ -21,6 +21,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 	const location = useLocation();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const currentPath = location.pathname === "/" ? "~" : `~${location.pathname}`;
+	const now = new Date();
+	const terminalVersion = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
 
 	const toggleLanguage = () => {
 		i18n.changeLanguage(i18n.language === "fr" ? "en" : "fr");
@@ -45,8 +47,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 					<div className="flex items-center gap-2">
 						<Terminal size={20} />
 						<span className="font-bold hidden sm:inline">
-							DEV_TERMINAL v{new Date().getDay()}.{new Date().getMonth()}.
-							{new Date().getFullYear()}
+							DEV_TERMINAL v{terminalVersion}
 						</span>
 						<span className="text-gray-400">|</span>
 						<span className="animate-pulse">●</span>

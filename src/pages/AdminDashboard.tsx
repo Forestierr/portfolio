@@ -61,6 +61,27 @@ const AdminDashboard: React.FC = () => {
 		isDraft: false,
 	});
 
+	const getAuthHeaders = useCallback((includeJson = true) => {
+		const token = localStorage.getItem("adminToken") || "";
+		return {
+			...(includeJson ? { "Content-Type": "application/json" } : {}),
+			...(token ? { Authorization: `Bearer ${token}` } : {}),
+		};
+	}, []);
+
+	const handleUnauthorized = useCallback(
+		(res: Response) => {
+			if (res.status === 401) {
+				localStorage.removeItem("adminToken");
+				setStatus("UNAUTHORIZED");
+				navigate("/admin");
+				return true;
+			}
+			return false;
+		},
+		[navigate],
+	);
+
 	const fetchData = useCallback(async () => {
 		try {
 			const [projRes, blogRes] = await Promise.all([
@@ -78,12 +99,31 @@ const AdminDashboard: React.FC = () => {
 		const token = localStorage.getItem("adminToken");
 		if (!token) {
 			navigate("/admin");
-		} else {
-			fetchData();
+			return;
 		}
-	}, [navigate, fetchData]);
+		fetch("/api/auth/verify", { headers: getAuthHeaders(false) })
+			.then((res) => {
+				if (res.status === 401) {
+					localStorage.removeItem("adminToken");
+					navigate("/admin");
+					return;
+				}
+				fetchData();
+			})
+			.catch(() => {
+				fetchData();
+			});
+	}, [navigate, fetchData, getAuthHeaders]);
 
-	const handleLogout = () => {
+	const handleLogout = async () => {
+		try {
+			await fetch("/api/logout", {
+				method: "POST",
+				headers: getAuthHeaders(false),
+			});
+		} catch (_err) {
+			// Ignore network errors during logout
+		}
 		localStorage.removeItem("adminToken");
 		navigate("/admin");
 	};
@@ -134,9 +174,10 @@ const AdminDashboard: React.FC = () => {
 			for (const [key, value] of Object.entries(fields)) {
 				const res = await fetch("/api/translate", {
 					method: "POST",
-					headers: { "Content-Type": "application/json" },
+					headers: getAuthHeaders(),
 					body: JSON.stringify({ text: value, targetLang: "en-US" }),
 				});
+				if (handleUnauthorized(res)) return;
 				const data = await res.json();
 				translated[key] = data.text;
 			}
@@ -157,9 +198,10 @@ const AdminDashboard: React.FC = () => {
 		try {
 			const res = await fetch("/api/correct", {
 				method: "POST",
-				headers: { "Content-Type": "application/json" },
+				headers: getAuthHeaders(),
 				body: JSON.stringify({ text, lang: "fr" }),
 			});
+			if (handleUnauthorized(res)) return;
 			if (res.ok) {
 				const data = await res.json();
 				if (type === "projects")
@@ -193,13 +235,14 @@ const AdminDashboard: React.FC = () => {
 		try {
 			const res = await fetch(url, {
 				method,
-				headers: { "Content-Type": "application/json" },
+				headers: getAuthHeaders(),
 				body: JSON.stringify({
 					...project,
 					tags: parseTags(project.tags),
 					translations: formattedTranslations,
 				}),
 			});
+			if (handleUnauthorized(res)) return;
 			if (res.ok) {
 				setStatus(editingId ? "PROJECT_UPDATED" : "PROJECT_SAVED");
 				resetForms();
@@ -213,7 +256,11 @@ const AdminDashboard: React.FC = () => {
 	const deleteProject = async (id: string) => {
 		if (!confirm(`CONFIRM_DELETION: project/${id}`)) return;
 		try {
-			const res = await fetch(`/api/projects/${id}`, { method: "DELETE" });
+			const res = await fetch(`/api/projects/${id}`, {
+				method: "DELETE",
+				headers: getAuthHeaders(false),
+			});
+			if (handleUnauthorized(res)) return;
 			if (res.ok) {
 				setStatus("PROJECT_DELETED");
 				fetchData();
@@ -263,7 +310,7 @@ const AdminDashboard: React.FC = () => {
 		try {
 			const res = await fetch(url, {
 				method,
-				headers: { "Content-Type": "application/json" },
+				headers: getAuthHeaders(),
 				body: JSON.stringify({
 					...blog,
 					slug: cleanSlug,
@@ -272,6 +319,7 @@ const AdminDashboard: React.FC = () => {
 					translations,
 				}),
 			});
+			if (handleUnauthorized(res)) return;
 			if (res.ok) {
 				setStatus(editingId ? "ARTICLE_UPDATED" : "ARTICLE_PUBLISHED");
 				resetForms();
@@ -285,7 +333,11 @@ const AdminDashboard: React.FC = () => {
 	const deleteBlog = async (id: string) => {
 		if (!confirm(`CONFIRM_DELETION: blog/${id}`)) return;
 		try {
-			const res = await fetch(`/api/blog/${id}`, { method: "DELETE" });
+			const res = await fetch(`/api/blog/${id}`, {
+				method: "DELETE",
+				headers: getAuthHeaders(false),
+			});
+			if (handleUnauthorized(res)) return;
 			if (res.ok) {
 				setStatus("ARTICLE_DELETED");
 				fetchData();

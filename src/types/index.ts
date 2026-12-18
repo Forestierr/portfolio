@@ -16,6 +16,7 @@ export interface Project {
 	repo?: string;
 	blogSlug?: string;
 	date: string;
+	featured?: boolean;
 	isDraft?: boolean;
 	translations?: {
 		en?: ProjectTranslation;

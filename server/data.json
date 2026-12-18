@@ -18,7 +18,8 @@
 					"tags": ["ESP32", "Embedded Systems", "BLE", "Flutter", "DSP"],
 					"content": "## Overview\n\n**Slope** is an open-source ski telemetry sensor designed to measure alpine skiing technique from a single module clipped onto the boot strap—without fragile pressure insoles.\n\n## Technical Architecture\n\n- **Embedded Firmware (C++17 / PlatformIO)**: Seeed Studio XIAO ESP32-C3 (with nRF52840 target support) paired with a `GY-LSM6DS3` 6-axis IMU sampled at **416 Hz** and a 25 Hz `BMP390` barometer for automatic chairlift auto-pause.\n- **Real-Time DSP**: 2nd-order Butterworth filters (30 Hz low-pass before 104 Hz decimation, 50–190 Hz band-pass RMS to distinguish carving from skidding) and LittleFS page logging protected by **CRC-16/CCITT-FALSE**.\n- **3D Geometry & Auto-Calibration**: magnetometer-free 6-DoF pipeline (immune to metal ski buckles and lifts) using gravity alignment, angular-velocity PCA, and GPS `.fit` / `.gpx` slope-normal projection.\n- **Mobile & Field Resilience**: Flutter app and Web Bluetooth PWA with 134-byte `FlashDump` BLE recovery and dual-slot SHA-256 OTA updates."
 				}
-			}
+			},
+			"featured": true
 		},
 		{
 			"id": "magic-sand",
@@ -50,7 +51,8 @@
 					],
 					"content": "## Overview\n\n**Magic Sand v2** is a ground-up Rust rewrite of the augmented-reality topographic sandbox, engineered so teachers can plug in an **Xbox 360 Kinect** and a projector on macOS, Linux, or Windows and run interactive geography lessons in minutes.\n\n## Rust Workspace Architecture\n\n- **`crates/kinect-freenect`**: safe RAII FFI bindings around `libfreenect` and `libusb-1.0`, supporting both 1414 and 1473 Kinect revisions in `FREENECT_DEPTH_REGISTERED` (640×480 RGB-aligned depth).\n- **`crates/sand-core`**: hardware-independent spatial/temporal hole filling, 3D-to-2D calibration, virtual sandbox simulator, water simulation, and pure-Rust **ArUco (`DICT_4X4_50`)** marker tracking without OpenCV.\n- **`crates/magic-sand-app`**: dual-window desktop app featuring a teacher control panel and a dedicated fullscreen **60 FPS WebGL2** projector canvas with contour lines, live 2D cross-section profiling, and the *Living World* theme."
 				}
-			}
+			},
+			"featured": true
 		},
 		{
 			"id": "bibliotheque",
@@ -70,7 +72,8 @@
 					"tags": ["Flask", "Python", "Docker", "Web", "Education"],
 					"content": "## Overview\n\nInitially built as a PyInstaller desktop utility, **Livres en Classe** (`Bibliotheque-Flask`) is now a production web and PWA platform running at [livresenclasse.com](https://livresenclasse.com) for primary school teachers.\n\n## Key Capabilities & Stack\n\n- **Mobile ISBN Camera Scanning**: automatic lookup fallbacks across the **BnF (French National Library)**, **Google Books**, and **Open Library** for instant titles, authors, and covers.\n- **Classroom Workflows**: three-second check-in/check-out flows, reading analytics, and customizable printable bin labels and barcode sheets.\n- **Infrastructure**: Python **Flask** backend, **Docker** deployment behind Nginx/Cloudflare, and full **FR / EN / DE** localization."
 				}
-			}
+			},
+			"featured": false
 		},
 		{
 			"id": "mk4",
@@ -90,7 +93,8 @@
 					"tags": ["TypeScript", "VS Code", "Markdown", "Typst", "Dev Tooling"],
 					"content": "## Overview\n\n**mk4** (*Markdown but a little bit better!*) is a TypeScript VS Code extension designed for writing engineering reports and technical documentation in plain Markdown while compiling publication-grade PDFs via **Typst**.\n\n## Key Capabilities\n\n- **Lightweight `:key value` Annotations**: figure sizing and captions, typed callouts, code block filenames and line highlighting, and document metadata without intrusive HTML.\n- **Instant Vector Preview**: compiles via a bundled **Typst CLI** binary into incremental SVG panels with bidirectional scroll synchronization.\n- **IDE Integration**: smart annotation autocomplete, hover docs, CodeLens, custom `.typ` themes, and one-click `.pdf` / `.typ` export."
 				}
-			}
+			},
+			"featured": true
 		},
 		{
 			"id": "podium",
@@ -109,7 +113,8 @@
 					"tags": ["Next.js", "Convex", "TypeScript", "Docker", "Sports"],
 					"content": "## Overview\n\nBuilt during our engineering studies at **HEIG-VD**, **Podium** digitizes gymnastics competition scoring in compliance with **FSG** and **GymVaud** rules—replacing manual paper sheets with live synchronization.\n\n## Architecture & Reliability\n\n- **Real-Time Stack**: **Next.js 15**, React 19, Tailwind CSS, and **Convex** reactive queries updating judge panels, apparatus rotations (`turnus`), and public leaderboards instantaneously.\n- **Competition Readiness**: OTP judge access codes, live presence tracking (`@convex-dev/presence`), **Dexie** IndexedDB caching, and automated **jsPDF** result sheets.\n- **Testing & Deployment**: **Vitest** backend logic tests, **Cypress** E2E suites, and zero-downtime **Docker Swarm + Traefik v3.5** replicas."
 				}
-			}
+			},
+			"featured": true
 		},
 		{
 			"id": "genius-square-solver",
@@ -128,7 +133,8 @@
 					"tags": ["Python", "Pygame", "PuLP", "Algorithms"],
 					"content": "## Overview\n\n**Genius-Square Solver** models the 6×6 *Genius Square* polyomino puzzle, letting players place the 7 blockers and compute valid placements for all 9 pieces.\n\n## Solving Strategies\n\n- **Difficulty-Aware Backtracking**: enforces all 5 official rule tiers (*Starter*, *Junior*, *Expert*, *Master*, *Wizard*) where designated pieces cannot touch orthogonally.\n- **Integer Linear Programming (`PuLP`)**: models exact grid coverage as binary placement constraints.\n- **Interactive Board (`Pygame`)**: click-to-place blockers with instant visual solution playback."
 				}
-			}
+			},
+			"featured": false
 		},
 		{
 			"id": "portfolio",
@@ -146,7 +152,8 @@
 					"tags": ["React", "TypeScript", "Express", "Docker", "Web"],
 					"content": "## Overview\n\nDesigned as a crisp black-and-white UNIX terminal, **Portfolio V2** showcases my engineering projects, technical deep-dive articles, and an interactive browser shell.\n\n## Tech Stack\n\n- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS, `react-i18next` (FR/EN), and syntax-highlighted `react-markdown`.\n- **Interactive Terminal (`/terminal`)**: virtual filesystem, command history, `[TAB]` autocomplete, and hardware easter eggs (`dmesg`, `i2cdetect`, `htop`, `camera.sh`).\n- **Backend & Deployment**: **Node.js / Express** server exposing the JSON API, `/sitemap.xml`, `/rss.xml`, `/robots.txt`, and an admin dashboard with DeepL integration, containerized with **Docker**."
 				}
-			}
+			},
+			"featured": false
 		},
 		{
 			"id": "light-trainer",
@@ -177,7 +184,8 @@
 					],
 					"content": "## Overview\n\n**Light Trainer** is a modular set of wireless reactive light pods designed to improve reaction time, agility, and cognitive responsiveness in sports training.\n\n## Hardware & Firmware (V3)\n\n- **Low-Latency Mesh**: self-organizing **ESP-NOW (2.4 GHz)** communication on **Seeed Studio XIAO ESP32-C3** without requiring a Wi-Fi router.\n- **Contactless Sensing**: 50 Hz **VL53L0X** Time-of-Flight laser ranging paired with a 360° ring of 7 **WS2812B** RGB LEDs.\n- **Power & PCB**: custom **KiCad** board powered by a USB-C rechargeable 3.7 V LiPo cell with switched rail cutoff and ~10 µA deep sleep."
 				}
-			}
+			},
+			"featured": false
 		},
 		{
 			"id": "love-box",
@@ -195,7 +203,8 @@
 					"tags": ["IoT", "Hardware", "Embedded Systems"],
 					"content": "## Overview\n\nThe **Love Box** is a personal connected object built to turn remote sketches and photos into a tangible physical surprise.\n\n## Design\n\n- **Wi-Fi Microcontroller**: polls for incoming payloads and drives the embedded display.\n- **Electronics & Power**: custom wiring for display control and visual/mechanical new-message alert.\n- **Web Relay**: lightweight backend allowing drawings and photos to be pushed directly from a smartphone."
 				}
-			}
+			},
+			"featured": false
 		},
 		{
 			"id": "tpi-knx",
@@ -214,7 +223,8 @@
 					"tags": ["KNX", "Python", "OpenCV", "Home Automation", "Web"],
 					"content": "## Overview\n\nCompleted as my final electronics apprenticeship project (TPI), this system bridges an industrial **KNX** building bus with a **Flask** web dashboard and an **OpenCV** presence detector.\n\n## Technical Highlights\n\n- **KNX Fieldbus Integration**: real-time state monitoring and switching of lighting groups.\n- **Computer Vision (Python / OpenCV)**: camera-based presence detection to automate lighting and save energy.\n- **Web Scheduling (Flask)**: intuitive schedule management and manual override interface."
 				}
-			}
+			},
+			"featured": false
 		}
 	],
 	"blogPosts": [

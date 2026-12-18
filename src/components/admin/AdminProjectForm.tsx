@@ -277,23 +277,42 @@ const AdminProjectForm: React.FC<AdminProjectFormProps> = ({
 						className="w-full bg-black border border-white/40 p-2 outline-none focus:border-white font-mono"
 					/>
 				</div>
-				<div className="flex items-center gap-4 py-2">
-					<input
-						type="checkbox"
-						id="proj-draft"
-						checked={project.isDraft}
-						onChange={(e) =>
-							setProject({ ...project, isDraft: e.target.checked })
-						}
-						className="appearance-none w-4 h-4 border-2 border-white checked:bg-white cursor-pointer"
-					/>
-					<label
-						htmlFor="proj-draft"
-						className="text-xs uppercase font-bold cursor-pointer select-none flex items-center gap-2"
-					>
-						{project.isDraft ? <EyeOff size={14} /> : <Eye size={14} />}{" "}
-						{t("admin.draft")}
-					</label>
+				<div className="flex flex-wrap items-center gap-6 py-2">
+					<div className="flex items-center gap-4">
+						<input
+							type="checkbox"
+							id="proj-draft"
+							checked={project.isDraft}
+							onChange={(e) =>
+								setProject({ ...project, isDraft: e.target.checked })
+							}
+							className="appearance-none w-4 h-4 border-2 border-white checked:bg-white cursor-pointer"
+						/>
+						<label
+							htmlFor="proj-draft"
+							className="text-xs uppercase font-bold cursor-pointer select-none flex items-center gap-2"
+						>
+							{project.isDraft ? <EyeOff size={14} /> : <Eye size={14} />}{" "}
+							{t("admin.draft")}
+						</label>
+					</div>
+					<div className="flex items-center gap-4">
+						<input
+							type="checkbox"
+							id="proj-featured"
+							checked={!!project.featured}
+							onChange={(e) =>
+								setProject({ ...project, featured: e.target.checked })
+							}
+							className="appearance-none w-4 h-4 border-2 border-white checked:bg-white cursor-pointer"
+						/>
+						<label
+							htmlFor="proj-featured"
+							className="text-xs uppercase font-bold cursor-pointer select-none"
+						>
+							{t("admin.featured")}
+						</label>
+					</div>
 				</div>
 				<div className="md:col-span-2 pt-4 flex gap-4">
 					<button

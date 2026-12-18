@@ -44,6 +44,7 @@ const AdminDashboard: React.FC = () => {
 		repo: "",
 		blogSlug: "",
 		date: new Date().toISOString().slice(0, 7),
+		featured: false,
 		isDraft: false,
 	});
 
@@ -141,6 +142,7 @@ const AdminDashboard: React.FC = () => {
 			repo: "",
 			blogSlug: "",
 			date: new Date().toISOString().slice(0, 7),
+			featured: false,
 			isDraft: false,
 		});
 		setBlog({
@@ -291,6 +293,7 @@ const AdminDashboard: React.FC = () => {
 			repo: p.repo || "",
 			blogSlug: p.blogSlug || "",
 			date: p.date,
+			featured: !!p.featured,
 			isDraft: !!p.isDraft,
 		});
 		setActiveTab("projects");
